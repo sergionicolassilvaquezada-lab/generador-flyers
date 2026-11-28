@@ -5,7 +5,7 @@ Aplicación web liviana (Vite + HTML + CSS + JavaScript puro, sin backend ni bas
 ## Qué incluye
 
 1. **7 plantillas pensadas para Chile (máximo 4 bloques cortos por flyer):**
-   - **1. Mi Anuncio:** para vender flyers (`$8.000` / `$10.000` / `$18.000` en FB/Yapo y `$10.000` / `$12.000` / `$20.000` en Mercado Libre).
+   - **1. Mi Anuncio:** para vender flyers (`$8.000` Flyer + texto · `$10.000` Combo FB + WhatsApp + texto · `$15.000` Pack 2 avisos).
    - **2. Desbrozadora / Pasto:** corte de pasto con desbrozadora en patio real chileno.
    - **3. Cañones y Leña:** limpieza de cañones, estufas a leña y picado de leña.
    - **4. Aseo de Casas:** limpieza profunda por día o media jornada.

@@ -118,7 +118,7 @@ export async function generateSalesCopyWithGoogle({ apiKey, textModel, state, ch
     facebook:
       'Publicación para Grupos de Facebook en Chile (cercana, directa, clara en 3 segundos, ideal para que maestros, pymes o vecinos escriban al WhatsApp).',
     'gancho-muestra':
-      'Mensaje corto y amable por Messenger o WhatsApp para enviarle a alguien que publicó un aviso simple, contándole que le armaste una muestra sin compromiso con marca de agua "MUESTRA" y que por $8.000 se la entregas limpia + texto listo hoy mismo.',
+      'Mensaje corto y amable por Messenger o WhatsApp para enviarle a alguien que publicó un aviso simple, contándole que le armaste una muestra sin compromiso con marca de agua "MUESTRA" y que por $8.000 se la entregas limpia + texto listo (o por $10.000 el combo cuadrado para Facebook + vertical para Estados de WhatsApp).',
     'yapo-ml':
       'Descripción ordenada y profesional para publicar en Yapo.cl o Mercado Libre Chile (sin relleno, bullets claros, qué incluye y cómo se coordina).',
     whatsapp:

@@ -26,21 +26,21 @@ export const BRAND_SUGGESTIONS = [
 export const AGENCY_PRICE_PACKS = {
   fb: {
     id: 'fb',
-    label: 'Precios FB / Yapo',
+    label: 'Precios FB / WhatsApp',
     bullets: [
-      'Flyer Express + texto de venta · $8.000',
-      'Lista de Precios WhatsApp · $10.000',
-      'Pack 3 Flyers + 3 textos · $18.000',
+      '1 Flyer claro + texto de venta · $8.000',
+      'Combo FB + WhatsApp + texto · $10.000',
+      'Pack 2 Avisos distintos + textos · $15.000',
     ],
-    contact: 'WhatsApp +56 9 0000 0000 · 100% Digital',
+    contact: 'WhatsApp +56 9 0000 0000 · Listo hoy',
   },
   ml: {
     id: 'ml',
     label: 'Precios Mercado Libre',
     bullets: [
-      'Flyer Express + texto de venta · $10.000',
-      'Lista de Precios WhatsApp · $12.000',
-      'Pack 3 Flyers + 3 textos · $20.000',
+      '1 Flyer claro + texto de venta · $10.000',
+      'Combo FB + WhatsApp + texto · $12.000',
+      'Pack 2 Avisos distintos + textos · $18.000',
     ],
     contact: 'Coordinamos directo por chat interno · 100% Digital',
   },
@@ -185,7 +185,7 @@ export const TEMPLATES = [
   {
     id: 'propio',
     shortName: '1. Mi Anuncio',
-    category: 'Vender flyers a $8.000 / $18.000',
+    category: 'Vender flyers a $8.000 / $10.000',
     layout: 'agency',
     defaultPaletteId: 'agency-navy',
     defaultBg: './backgrounds/plantilla-1-agencia.jpg',
@@ -197,13 +197,13 @@ export const TEMPLATES = [
       brandPlaceholder: 'Tu marca (ej. Aviso Pro)',
       badge: 'ENTREGA < 24 HRS',
       title: 'QUE TU AVISO NO SE VEA SIMPLE',
-      subtitle: 'Diseños claros que sí se leen en celular. Sin flyers enredados que marean.',
+      subtitle: 'Diseños claros que frenan el scroll y traen mensajes reales. Cero textos enredados.',
       bullets: [
-        'Flyer Express + texto de venta · $8.000',
-        'Lista de Precios WhatsApp · $10.000',
-        'Pack 3 Flyers + 3 textos · $18.000',
+        '1 Flyer claro + texto de venta · $8.000',
+        'Combo FB + WhatsApp + texto · $10.000',
+        'Pack 2 Avisos distintos + textos · $15.000',
       ],
-      contact: 'WhatsApp +56 9 0000 0000 · 100% Digital',
+      contact: 'WhatsApp +56 9 0000 0000 · Listo hoy',
     },
   },
   {
@@ -234,24 +234,24 @@ export const TEMPLATES = [
   {
     id: 'canones',
     shortName: '3. Cañones y Leña',
-    category: 'Limpieza de estufas y picado de leña',
+    category: 'Limpieza real de cañón con escobillón',
     layout: 'food',
     defaultPaletteId: 'urban-terracotta',
     defaultBg: './backgrounds/plantilla-3-canones-lena.jpg',
-    defaultZoom: 100,
-    defaultShiftY: 0,
-    defaultOverlay: 26,
-    sceneIdea: 'Estufa a leña tipo Bosca con cañón negro limpio y canasto con leña partida en casa del sur de Chile',
+    defaultZoom: 108,
+    defaultShiftY: -8,
+    defaultOverlay: 22,
+    sceneIdea: 'Técnico con guantes y mascarilla limpiando cañón metálico negro de estufa a leña con escobillón deshollinador en casa chilena',
     fields: {
       brand: 'Calor Seguro',
       brandPlaceholder: 'Nombre del servicio',
       badge: 'LIMPIEZA PROFUNDA',
-      title: 'LIMPIEZA DE CAÑONES Y LEÑA',
-      subtitle: 'Mantención de estufas a leña y picado a domicilio. Trabajo limpio sin ensuciar.',
+      title: 'LIMPIEZA DE CAÑONES Y ESTUFAS',
+      subtitle: 'Deshollinado completo a domicilio con paño protector. Sin ensuciar tu casa.',
       bullets: [
-        'Deshollinado de cañón, estufa y gorro',
+        'Limpieza de cañón, codos y gorro',
         'Revisión de tiraje y sellado seguro',
-        'Picado y ordenado de leña por carga',
+        'Picado y ordenado de leña opcional',
       ],
       contact: 'WhatsApp +56 9 0000 0000',
     },
@@ -284,24 +284,24 @@ export const TEMPLATES = [
   {
     id: 'maestro',
     shortName: '5. Gasfitería / Lavadoras',
-    category: 'Maestro técnico a domicilio',
+    category: 'Maestro técnico con llave en terreno',
     layout: 'tech',
     defaultPaletteId: 'tech-cobalt',
     defaultBg: './backgrounds/plantilla-5-maestro.jpg',
-    defaultZoom: 118,
-    defaultShiftY: -16,
-    defaultOverlay: 14,
-    sceneIdea: 'Maestro chileno con experiencia revisando llaves de cobre y lavadora carga superior con herramientas en logia chilena',
+    defaultZoom: 102,
+    defaultShiftY: -2,
+    defaultOverlay: 12,
+    sceneIdea: 'Maestro técnico chileno ajustando llave de agua de lavadora con llave francesa y bolso de herramientas en logia chilena real',
     fields: {
       brand: 'Maestro Don Luis',
       brandPlaceholder: 'Nombre del maestro',
       badge: 'VISITA EN EL DÍA',
-      title: 'GASFITERÍA, LUZ Y LAVADORAS',
+      title: 'GASFITERÍA Y LAVADORAS',
       subtitle: 'Arreglos rápidos en tu hogar. Presupuesto claro antes de empezar y garantía.',
       bullets: [
         'Fugas de agua, llaves, WC y cañerías',
-        'Enchufes, automáticos y fallas de luz',
-        'Reparación de lavadoras todas las marcas',
+        'Instalación y reparación de lavadoras',
+        'Destape de desagües y mantención general',
       ],
       contact: 'WhatsApp +56 9 0000 0000',
     },
@@ -377,7 +377,7 @@ export function buildLocalSalesCopy(state, channelId) {
     if (channelId === 'gancho-muestra') {
       return `Hola, ¿qué tal? Vi tu aviso recién en el grupo y te armé esta muestra de flyer con tus datos para que tu publicación llame más la atención en celular (te la mando con marca de agua "MUESTRA" para que la veas primero).
 
-Si te gusta cómo quedó, hoy mismo te la entrego limpia en alta calidad + el texto de venta listo para publicar por $8.000 (y si quieres 3 flyers distintos para ir rotando avisos, el pack sale $18.000).
+Si te gusta cómo quedó, hoy mismo te la entrego limpia en alta calidad + el texto de venta listo para publicar por $8.000 (o por $10.000 te entrego el combo completo: cuadrado para Facebook + vertical para Estados de WhatsApp + texto).
 
 ¿Le cambiamos algún teléfono o precio para dejártela lista?`;
     }
@@ -390,21 +390,21 @@ Dale otra imagen a tu negocio o servicio y deja atrás los avisos planos o los f
 
 En ${brand} diseñamos flyers claros, ordenados y 100% legibles + el texto de venta redactado listo para copiar y publicar.
 
-Opciones disponibles (entrega en menos de 24 horas):
+Opciones disponibles (entrega hoy mismo / menos de 24 horas):
 • 1 Flyer profesional + texto de venta: ${isMl ? '$10.000' : '$8.000'}
-• Lista de precios ordenada para WhatsApp: ${isMl ? '$12.000' : '$10.000'}
-• Pack 3 Flyers distintos + 3 textos listos: ${isMl ? '$20.000' : '$18.000'}
+• Combo Facebook + Estado WhatsApp + texto: ${isMl ? '$12.000' : '$10.000'}
+• Pack 2 Avisos distintos + textos listos: ${isMl ? '$18.000' : '$15.000'}
 
-Ideal para: corte de pasto con desbrozadora, limpieza de cañones, picado de leña, aseo a domicilio, gasfitería, fletes, lavadoras y comida casera.
+Ideal para: corte de pasto con desbrozadora, limpieza de cañones, leña, aseo a domicilio, gasfitería, fletes, lavadoras y comida casera.
 Servicio 100% digital a todo Chile (incluye hasta 2 ajustes simples).`;
     }
 
     if (channelId === 'whatsapp') {
       return `Hola, ¿qué tal? Gracias por escribirme. Te mando unos ejemplos para que veas el estilo limpio que hacemos en ${brand} (cero diseños enredados).
 
-Un flyer listo para publicar + el texto de venta sale $8.000, y el pack de 3 flyers sale $18.000 (incluyen hasta 2 cambios y te lo entrego en menos de 24 horas).
+Un flyer claro + el texto de venta listo para copiar sale $8.000, y por $10.000 te llevas el combo completo (formato cuadrado para Facebook + vertical para Estados de WhatsApp + texto), listo hoy mismo.
 
-Cuéntame, ¿de qué es tu servicio o qué quieres promocionar hoy?`;
+Cuéntame, ¿de qué es tu servicio o qué quieres promocionar?`;
     }
 
     // facebook default para propio
@@ -416,17 +416,17 @@ En ${brand} te diseñamos flyers claros, ordenados y llamativos + el texto de ve
 
 ${bulletText}
 
-Entrega en menos de 24 horas (incluye hasta 2 ajustes).
-Sirve para cualquier oficio: corte de pasto, limpieza de cañones, leña, aseo de casas, gasfitería, fletes, comida y pymes.
+Entrega en el día (incluye hasta 2 ajustes).
+Sirve para cualquier oficio: corte de pasto, limpieza de cañones, leña, aseo de casas, gasfitería, fletes, lavadoras, comida casera y pymes.
 
 Escríbeme directo aquí: ${contact}`;
   }
 
   // Para cualquier plantilla de oficio / cliente (desbrozadora, cañones, aseo, maestro, fletes, comida)
   if (channelId === 'gancho-muestra') {
-    return `Hola, ¿cómo estás? Vi tu publicación ofreciendo "${title.toLowerCase()}" y me tomé 2 minutos para armarte esta muestra sin compromiso, pensada para que se lea clarito en celular y te escriba más gente.
+    return `Hola, ¿cómo estás? Vi tu publicación ofreciendo "${title.toLowerCase()}" y me tomé unos minutos para armarte esta muestra sin compromiso, pensada para que se lea clarito en celular y frene la vista cuando la gente revisa Facebook.
 
-Si te sirve, te la entrego hoy mismo sin la marca de agua "MUESTRA" + el texto de venta redactado para que solo copies y publiques en Facebook y WhatsApp por $8.000 (o 3 diseños distintos por $18.000).
+Si te sirve, hoy mismo te la entrego sin la marca de agua "MUESTRA" + el texto de venta redactado listo para copiar por $8.000 (o por $10.000 en los dos formatos: Facebook y Estados de WhatsApp).
 
 ¿Te gustaría que le ajustemos tu nombre, comuna o teléfono para dejártelo listo?`;
   }
