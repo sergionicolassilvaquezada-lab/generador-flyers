@@ -813,6 +813,63 @@
 }
 
 /* =========================================================
+   FORMATO TARJETA DE PRESENTACIÓN 9×5 cm (1260×700 px)
+   ========================================================= */
+.flyer-canvas[data-format='card'] {
+  --u: 0.74px;
+  --pad: 42px;
+  --pad-top: 36px;
+  --pad-bottom: 36px;
+}
+
+.flyer-canvas[data-format='card'] .fx-side-panel {
+  width: 50%;
+  clip-path: polygon(0 0, 100% 0, 87% 100%, 0 100%);
+}
+
+.flyer-canvas[data-format='card'] .fx-side-inner {
+  padding: 34px 19% 34px 38px;
+}
+
+.flyer-canvas[data-format='card'] .fx-side-head {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flyer-canvas[data-format='card'] .fx-frame {
+  inset: 16px;
+}
+
+.flyer-canvas.layout-stamp[data-format='card'] .fx-area {
+  padding: 36px 40px 28px;
+}
+
+.flyer-canvas[data-format='card'] .fx-ribbon {
+  margin: 0 -20px;
+  padding: 14px 20px;
+}
+
+.flyer-canvas[data-format='card'] .fx-ticket {
+  max-width: 560px;
+  margin-top: 8px;
+}
+
+.flyer-canvas[data-format='card'] .fx-ticket-foot .fx-chips {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.flyer-canvas[data-format='card'] .fx-strip {
+  padding: 16px var(--pad);
+}
+
+.flyer-canvas.layout-agency[data-format='card'] .fx-price-row {
+  padding: 9px 0;
+}
+
+/* =========================================================
    MARCA DE AGUA "MUESTRA"
    ========================================================= */
 .flyer-watermark {

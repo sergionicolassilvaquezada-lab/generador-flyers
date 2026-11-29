@@ -13,6 +13,13 @@ export const FORMATS = {
     width: 1080,
     height: 1920,
   },
+  card: {
+    id: 'card',
+    label: 'Tarjeta 9 × 5 cm',
+    sublabel: '1260 × 700 · Lista para imprenta',
+    width: 1260,
+    height: 700,
+  },
 };
 
 export const BRAND_SUGGESTIONS = [
@@ -28,9 +35,9 @@ export const AGENCY_PRICE_PACKS = {
     id: 'fb',
     label: 'Precios FB / WhatsApp',
     bullets: [
-      'Flyer + texto de venta · $8.000',
+      'Flyer + texto vendedor · $8.000',
       'Combo Facebook + WhatsApp · $10.000',
-      'Pack 2 avisos distintos · $15.000',
+      'Pack Full + Tarjeta imprenta · $15.000',
     ],
     contact: 'WhatsApp +56 9 0000 0000',
   },
@@ -38,9 +45,9 @@ export const AGENCY_PRICE_PACKS = {
     id: 'ml',
     label: 'Precios Mercado Libre',
     bullets: [
-      'Flyer + texto de venta · $10.000',
+      'Flyer + texto vendedor · $10.000',
       'Combo Facebook + WhatsApp · $12.000',
-      'Pack 2 avisos distintos · $18.000',
+      'Pack Full + Tarjeta imprenta · $18.000',
     ],
     contact: 'Escríbeme por el chat · Listo hoy',
   },
@@ -215,9 +222,9 @@ export const TEMPLATES = [
       title: 'TU AVISO VA A VENDER EL DOBLE',
       subtitle: 'Flyers que frenan el scroll y llenan tu WhatsApp de clientes.',
       bullets: [
-        'Flyer + texto de venta · $8.000',
+        'Flyer + texto vendedor · $8.000',
         'Combo Facebook + WhatsApp · $10.000',
-        'Pack 2 avisos distintos · $15.000',
+        'Pack Full + Tarjeta imprenta · $15.000',
       ],
       contact: 'WhatsApp +56 9 0000 0000',
     },
@@ -372,57 +379,66 @@ export function buildLocalSalesCopy(state, channelId) {
     const p3 = isMl ? '$18.000' : '$15.000';
 
     if (channelId === 'gancho-muestra') {
-      return `Hola, ¿qué tal? Vi tu aviso en el grupo y te armé esta muestra con tus datos. Así se ve un aviso que la gente SÍ se detiene a mirar (va con marca de agua "MUESTRA" para que la veas primero).
+      return `¡Hola! ¿Cómo estás? 👋 Vi tu publicación en el grupo y te armé esta muestra con tus datos para que veas cómo puede lucir tu trabajo (va con marca de agua "MUESTRA" solo de vista previa).
 
-Con este diseño vas a recibir muchos más mensajes que con el aviso actual. Te lo entrego limpio hoy mismo + el texto de venta listo para pegar por ${p1}, o el combo Facebook + Estado de WhatsApp por ${p2}.
+🔥 Con una imagen así la gente SÍ frena en el celular, entiende al tiro tu servicio y te escribe mucho más. Tú dedícate a hacer lo que mejor sabes hacer, nosotros nos encargamos de atraer a tus clientes 💪
 
-¿Te lo dejo listo con tu número para que empieces a recibir clientes hoy?`;
+✅ Flyer en alta calidad + texto vendedor listo para copiar: ${p1}
+✅ Combo Facebook + Estado de WhatsApp + texto: ${p2}
+✅ Pack Full + Tarjeta de presentación lista para imprenta: ${p3}
+
+📲 Trabajo 100% digital (te dejamos todo listo para publicar desde tu casa o llevar directo a una imprenta). ¿Le ponemos tu número para dejártelo listo hoy mismo?`;
     }
 
     if (channelId === 'yapo-ml') {
-      return `${title} — ${brand}
+      return `🚀 DALE OTRA PERSPECTIVA A TU TRABAJO Y CONSIGUE MÁS CLIENTES — ${brand}
 
-¿Publicas y nadie te escribe? El problema no es tu servicio, es tu aviso. Un flyer claro y llamativo hace que te escriban todos los días.
+¿Cansado de publicar y que casi nadie pregunte? 😓 El problema no es tu trabajo, es cómo se ve tu aviso. Mándanos tu foto (o cuéntanos qué haces) y nosotros hacemos todo el resto.
 
-En ${brand} te entregamos un aviso ganador + el texto de venta listo para publicar:
-✅ 1 Flyer + texto de venta: ${p1}
+Tú dedícate a lo que mejor sabes hacer, nosotros nos enfocamos en atraer tus clientes 🎯 Nos adaptamos a CUALQUIER rubro, oficio o negocio:
+
+✅ Flyer profesional + texto vendedor listo: ${p1}
 ✅ Combo Facebook + Estado WhatsApp + texto: ${p2}
-✅ Pack 2 avisos distintos + textos: ${p3}
+✅ Pack Full + Diseño de Tarjeta de Presentación (9×5 cm): ${p3}
 
-⚡ Listo HOY mismo. Diseño único para tu negocio, nadie más tendrá el mismo.
-Ideal para: corte de pasto, cañones, leña, aseo, gasfitería, fletes, comida y cualquier emprendimiento.`;
+💡 Servicio 100% DIGITAL (no entregamos papel físico): recibes tus archivos en alta resolución en tu celular, listos para publicar desde la comodidad de tu casa o llevar directo a cualquier imprenta por un módico precio.
+⚡ Entrega HOY mismo. Diseño único para que no te veas igual a tu competencia.`;
     }
 
     if (channelId === 'whatsapp') {
-      return `¡Hola! Gracias por escribir 🙌 Te mando ejemplos de avisos que hacemos en ${brand}: claros, llamativos y hechos para que te llegue más gente.
+      return `¡Hola! Qué bueno que me escribes 🙌✨ En ${brand} nos encargamos de darle otra imagen a tu trabajo para que consigas muchos más clientes, mientras tú solo te dedicas a lo tuyo.
 
-Flyer + texto de venta listo para pegar: ${p1}
-Combo Facebook + Estado WhatsApp: ${p2}
-Te lo entrego HOY.
+Solo me mandas una foto de tu pega (o me cuentas qué ofreces) y yo hago todo el resto 🔥:
+✅ Flyer + texto vendedor listo: ${p1}
+✅ Combo Facebook + Estado WhatsApp: ${p2}
+✅ Pack Full + Tarjeta de presentación lista para imprenta: ${p3}
 
-Cuéntame, ¿qué servicio o producto quieres vender?`;
+📲 Es 100% digital (listo hoy mismo para publicar desde tu casa o imprimir en cualquier imprenta). Cuéntame, ¿a qué rubro te dedicas?`;
     }
 
-    return `🚀 ¿PUBLICAS Y NADIE TE ESCRIBE? Tu aviso es el problema.
+    return `🔥 ¿CANSADO DE NO ENCONTRAR CLIENTES? ¡Déjanos ayudarte con tu imagen y empieza a llenar tu WhatsApp! 📲💥
 
-Los grupos están llenos de avisos con mucho texto que nadie lee. La gente pasa de largo en 2 segundos. Con un flyer bien hecho, te detienen, te entienden y te escriben.
+Si publicas y la gente pasa de largo, tu aviso te está haciendo perder plata. Dale otra perspectiva a tu trabajo con una publicidad que se vea profesional, clara y vendedora desde el primer segundo 🚀
 
-En ${brand} te hacemos un aviso ganador que te trae clientes:
+📸 ¡SOLO ENVÍANOS TU FOTO Y NOSOTROS HACEMOS EL RESTO!
+Nosotros nos enfocamos en atraer tus clientes mientras tú solo te dedicas a hacer lo que mejor sabes hacer 🛠️✨
+
+🌎 Nos adaptamos a CUALQUIER rubro u oficio (jardinería, aseo, gasfitería, fletes, cañones, comida, pymes y más):
 ${bulletText}
 
-⚡ Listo HOY. Diseño único para tu negocio.
-👉 Corte de pasto, cañones, aseo, gasfitería, fletes, comida… ¡lo que vendas!
+🪪 ¡También dejamos lista tu TARJETA DE PRESENTACIÓN por un módico precio!
+💻 Trabajo 100% DIGITAL (no entregamos papel): te dejamos todo listo en alta calidad para publicar desde la comodidad de tu casa o llevar directo a cualquier imprenta.
 
-Escríbeme ahora y empieza a recibir mensajes: ${contact}`;
+📩 Escríbeme AHORA y recibe tu publicidad hoy mismo 👉 ${contact}`;
   }
 
   // Plantillas de clientes (oficios)
   if (channelId === 'gancho-muestra') {
-    return `Hola, ¿cómo estás? Vi tu publicación de "${title.toLowerCase()}" y te armé esta muestra para que tu aviso destaque por sobre todos los demás del grupo.
+    return `¡Hola! ¿Cómo estás? 👋 Vi tu aviso de "${title.toLowerCase()}" y te preparé esta muestra para que veas otra perspectiva de tu trabajo en redes (tiene marca de agua "MUESTRA" por mientras).
 
-Con un diseño así la gente se detiene, entiende al tiro lo que haces y te escribe. Te lo entrego hoy sin la marca de agua "MUESTRA" + el texto de venta listo para pegar por $8.000 (o $10.000 con el formato para Estados de WhatsApp).
+🔥 Con un diseño así tus vecinos frenan al tiro y te escriben directo. Tú dedícate a tu pega, yo te dejo lista la publicidad + el texto vendedor por $8.000 (o $10.000 con formato para Estados de WhatsApp, y si quieres te dejo lista también tu tarjeta de presentación digital para imprenta 🙌).
 
-¿Te lo dejo listo con tu número y tu comuna?`;
+¿Le ajustamos tu teléfono y comuna para entregártelo hoy mismo?`;
   }
 
   if (channelId === 'yapo-ml') {
@@ -454,4 +470,35 @@ ${bulletText}
 ⏰ Cupos limitados esta semana, ¡reserva el tuyo!
 
 📲 Escribe AHORA: ${contact}`;
+}
+
+export function buildGeminiMasterPrompt(state) {
+  const brand = state?.brand?.trim() || 'Aviso Pro';
+  return `Actúa como mi socio experto en ventas, publicidad directa y diseño para oficios y pymes en Chile.
+
+CONTEXTO DE MI NEGOCIO ("${brand}"):
+- Vendo diseño de publicidad 100% digital (no entrego papel físico: entrego archivos PNG en alta resolución listos para publicar desde casa o llevar a cualquier imprenta).
+- Mi herramienta web propia ya está funcionando en línea aquí: https://sergionicolassilvaquezada-lab.github.io/generador-flyers/
+- Mi herramienta exporta en 3 formatos exactos:
+  1) Cuadrado 1080×1080 (Facebook, Marketplace, Yapo, Mercado Libre)
+  2) Vertical 1080×1920 (Estados de WhatsApp / Historias)
+  3) Tarjeta de presentación 9×5 cm en 1260×700 px (lista para imprenta)
+- Tiene 7 estilos visuales intercambiables y marca de agua "MUESTRA" para mandar previos antes del pago.
+- Mis precios en Chile:
+  • $8.000: 1 Flyer profesional + texto vendedor listo para copiar y pegar.
+  • $10.000: Combo Flyer Cuadrado (FB) + Vertical (Estados WhatsApp) + texto vendedor.
+  • $15.000: Pack Full (Combo FB + WhatsApp + Diseño de Tarjeta de Presentación 9×5 cm lista para imprenta + textos).
+
+REGLAS CUANDO TE PIDA UN ENCARGO DE UN CLIENTE:
+Cada vez que yo te diga el rubro o los datos de un cliente (ej: "me habló una señora que hace aseo", "un maestro que limpia cañones", "alguien que vende colaciones"), entrégame SIEMPRE todo ordenado así:
+1. TEXTOS CORTOS PARA PEGAR EN MI GENERADOR (sin pasarse de largo):
+   - Nombre / Marca sugerida (2-3 palabras)
+   - Etiqueta / Oferta corta (máx 3 palabras, ej: VISITA HOY / COTIZA GRATIS)
+   - Título principal potente y vendedor (máx 6 palabras)
+   - Subtítulo directo al beneficio (1 línea corta)
+   - 3 viñetas cortísimas (2 a 4 palabras cada una)
+2. TEXTO DE VENTA CON EMOJIS Y GANCHO FUERTE para que mi cliente publique en Grupos de Facebook y WhatsApp (tono chileno natural, persuasivo y directo a cerrar ventas).
+3. PROMPT DE FOTO REAL CHILENA (si el cliente no me mandó buena foto) para generar la imagen de fondo en Gemini / Google Flow: escena cotidiana chilena real haciendo el trabajo, buena luz, y recalcando CERO TEXTO, CERO LETRAS Y CERO NÚMEROS dentro de la foto.
+
+Confírmame en 2 líneas que entendiste mi negocio y pregúntame cuál es el primer cliente o publicación que vamos a sacar hoy.`;
 }

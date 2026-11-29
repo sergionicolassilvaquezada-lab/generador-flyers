@@ -23,6 +23,7 @@ import {
   PALETTES,
   SALES_CHANNELS,
   TEMPLATES,
+  buildGeminiMasterPrompt,
   buildLocalSalesCopy,
 } from './data/presets.js';
 import {
@@ -383,6 +384,26 @@ function buildAppShell() {
 
             <section class="control-section">
               <div class="section-heading">
+                <h2 class="section-title">Trabajar gratis desde Gemini normal</h2>
+                <span class="section-hint">Sin gastar créditos</span>
+              </div>
+              <div class="ai-card">
+                <p class="api-status-note" style="margin: 0;">
+                  Copia este contexto una vez y pégalo en un chat nuevo de Gemini: sabrá tus precios, tus 3 formatos (incluida tarjeta 9×5 cm) y te redactará textos y prompts para cualquier cliente.
+                </p>
+                <div class="bg-actions-row">
+                  <button type="button" id="btn-copy-gemini-master" class="btn-primary-panel" style="flex: 1;">
+                    Copiar Prompt Maestro para Gemini
+                  </button>
+                  <a class="external-pill-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">
+                    Abrir Gemini ↗
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <section class="control-section">
+              <div class="section-heading">
                 <h2 class="section-title">Foto real con Google AI Studio / Flow</h2>
               </div>
 
@@ -593,8 +614,9 @@ function syncControlsFromState() {
   document.querySelector('#toolbar-wm-pill').hidden = !state.watermark;
 
   const fmt = FORMATS[state.format] || FORMATS.square;
+  const fmtNames = { square: 'Cuadrado', vertical: 'Vertical', card: 'Tarjeta 9×5 cm' };
   document.querySelector('#toolbar-dim-badge').textContent = `${fmt.width} × ${fmt.height} px · ${
-    fmt.id === 'square' ? 'Cuadrado' : 'Vertical'
+    fmtNames[fmt.id] || fmt.label
   }`;
 
   refreshSalesCopyIfClean();
@@ -1015,6 +1037,12 @@ function bindEvents() {
       'ok'
     );
     showToast('Prompt para Google Flow copiado.');
+  });
+
+  // Copiar Prompt Maestro para trabajar gratis en Gemini normal
+  document.querySelector('#btn-copy-gemini-master').addEventListener('click', async () => {
+    await copyTextToClipboard(buildGeminiMasterPrompt(state));
+    showToast('Prompt Maestro copiado. Pégalo en Gemini para seguir trabajando.');
   });
 
   // Exportar PNG Alta Calidad

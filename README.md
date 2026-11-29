@@ -17,10 +17,15 @@ Aplicación web liviana (Vite + HTML + CSS + JavaScript puro, sin backend ni bas
    - Puedes mezclar cualquier oficio con cualquier estilo y paleta para que dos clientes del mismo grupo de Facebook nunca tengan el mismo aviso.
 3. **Control total del encuadre de la foto:**
    - Subida desde PC o celular, zoom, **mover foto arriba/abajo e izquierda/derecha** y oscurecimiento.
-4. **Exportación PNG exacta:** `1080 × 1080` (Facebook / Mercado Libre / Yapo) o `1080 × 1920` (Estados de WhatsApp), con marca de agua diagonal opcional `"MUESTRA"`.
+4. **Exportación PNG exacta en 3 formatos:**
+   - `1080 × 1080` (Facebook / Marketplace / Mercado Libre / Yapo)
+   - `1080 × 1920` (Estados de WhatsApp / Historias)
+   - `1260 × 700` (**Tarjeta de presentación 9 × 5 cm** en alta resolución lista para llevar a cualquier imprenta)
+   - Con marca de agua diagonal opcional `"MUESTRA"`.
 5. **Pestaña "2. Texto + Google IA":**
-   - Textos de venta persuasivos y directos listos para copiar (Grupos de Facebook, Mensaje Gancho con Muestra, Yapo / Mercado Libre y WhatsApp).
-   - Conexión opcional con **Google AI Studio** (API Key guardada solo en tu navegador) y botón para copiar prompts chilenos para **Google Flow / Gemini Pro**.
+   - Textos de venta persuasivos con emojis listos para copiar (Grupos de Facebook, Mensaje Gancho con Muestra, Yapo / Mercado Libre y WhatsApp).
+   - Botón **"Copiar Prompt Maestro para Gemini"** para seguir trabajando gratis desde Gemini normal sin perder el contexto del negocio.
+   - Conexión opcional con **Google AI Studio** y botón para copiar prompts chilenos para **Google Flow / Gemini Pro**.
 
 ## Uso en local (opcional)
 

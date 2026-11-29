@@ -352,6 +352,10 @@ body {
   color: #cbd5e1;
 }
 
+.format-btn:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
 /* Campos de edición */
 .field-stack {
   display: flex;
