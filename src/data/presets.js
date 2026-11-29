@@ -28,21 +28,21 @@ export const AGENCY_PRICE_PACKS = {
     id: 'fb',
     label: 'Precios FB / WhatsApp',
     bullets: [
-      '1 Flyer claro + texto de venta · $8.000',
-      'Combo FB + WhatsApp + texto · $10.000',
-      'Pack 2 Avisos distintos + textos · $15.000',
+      'Flyer + texto de venta · $8.000',
+      'Combo Facebook + WhatsApp · $10.000',
+      'Pack 2 avisos distintos · $15.000',
     ],
-    contact: 'WhatsApp +56 9 0000 0000 · Listo hoy',
+    contact: 'WhatsApp +56 9 0000 0000',
   },
   ml: {
     id: 'ml',
     label: 'Precios Mercado Libre',
     bullets: [
-      '1 Flyer claro + texto de venta · $10.000',
-      'Combo FB + WhatsApp + texto · $12.000',
-      'Pack 2 Avisos distintos + textos · $18.000',
+      'Flyer + texto de venta · $10.000',
+      'Combo Facebook + WhatsApp · $12.000',
+      'Pack 2 avisos distintos · $18.000',
     ],
-    contact: 'Coordinamos directo por chat interno · 100% Digital',
+    contact: 'Escríbeme por el chat · Listo hoy',
   },
 };
 
@@ -128,6 +128,7 @@ export const PALETTES = [
       '--flyer-hero-muted': '#E2F8F5',
       '--flyer-accent': '#0D9488',
       '--flyer-accent-text': '#FFFFFF',
+      '--flyer-on-dark': '#5EEAD4',
       '--flyer-price': '#0D9488',
       '--flyer-cta': '#0D9488',
       '--flyer-cta-text': '#FFFFFF',
@@ -150,6 +151,7 @@ export const PALETTES = [
       '--flyer-hero-muted': '#E6EEF8',
       '--flyer-accent': '#0F52BA',
       '--flyer-accent-text': '#FFFFFF',
+      '--flyer-on-dark': '#60A5FA',
       '--flyer-price': '#0F52BA',
       '--flyer-cta': '#0F52BA',
       '--flyer-cta-text': '#FFFFFF',
@@ -181,6 +183,20 @@ export const PALETTES = [
   },
 ];
 
+/**
+ * 7 composiciones realmente distintas. Cualquier rubro puede usar cualquier estilo,
+ * así dos clientes del mismo pueblo nunca quedan con el mismo aviso.
+ */
+export const LAYOUTS = [
+  { id: 'fade', name: 'Foto + pie degradado', hint: 'Foto grande arriba, texto corto abajo' },
+  { id: 'topband', name: 'Titular arriba', hint: 'Banda de color arriba y franja fina abajo' },
+  { id: 'side', name: 'Panel lateral', hint: 'Texto a un lado, foto libre al otro' },
+  { id: 'stamp', name: 'Marco + sello', hint: 'Sello redondo y franja fina (no usa subtítulo)' },
+  { id: 'ticket', name: 'Tarjeta flotante', hint: 'Tarjeta arriba, centro de la foto despejado' },
+  { id: 'promo', name: 'Oferta impacto', hint: 'Precio girado y titular gigante' },
+  { id: 'agency', name: 'Lista de precios', hint: 'Para mostrar packs con su precio' },
+];
+
 export const TEMPLATES = [
   {
     id: 'propio',
@@ -190,169 +206,145 @@ export const TEMPLATES = [
     defaultPaletteId: 'agency-navy',
     defaultBg: './backgrounds/plantilla-1-agencia.jpg',
     defaultZoom: 105,
-    defaultOverlay: 45,
+    defaultOverlay: 20,
     sceneIdea: 'Fondo oscuro minimalista de estudio de diseño con iluminación dorada sutil y mucho espacio limpio',
     fields: {
       brand: 'Aviso Pro',
       brandPlaceholder: 'Tu marca (ej. Aviso Pro)',
-      badge: 'ENTREGA < 24 HRS',
-      title: 'QUE TU AVISO NO SE VEA SIMPLE',
-      subtitle: 'Diseños claros que frenan el scroll y traen mensajes reales. Cero textos enredados.',
+      badge: 'LISTO HOY',
+      title: 'TU AVISO VA A VENDER EL DOBLE',
+      subtitle: 'Flyers que frenan el scroll y llenan tu WhatsApp de clientes.',
       bullets: [
-        '1 Flyer claro + texto de venta · $8.000',
-        'Combo FB + WhatsApp + texto · $10.000',
-        'Pack 2 Avisos distintos + textos · $15.000',
+        'Flyer + texto de venta · $8.000',
+        'Combo Facebook + WhatsApp · $10.000',
+        'Pack 2 avisos distintos · $15.000',
       ],
-      contact: 'WhatsApp +56 9 0000 0000 · Listo hoy',
+      contact: 'WhatsApp +56 9 0000 0000',
     },
   },
   {
     id: 'desbrozadora',
     shortName: '2. Desbrozadora / Pasto',
     category: 'Maestro chasquilla en patio real',
-    layout: 'garden',
+    layout: 'fade',
     defaultPaletteId: 'garden-emerald',
     defaultBg: './backgrounds/plantilla-2-desbrozadora.jpg',
     defaultZoom: 112,
     defaultShiftY: -8,
-    defaultOverlay: 18,
+    defaultOverlay: 0,
     sceneIdea: 'Maestro chileno con careta protectora cortando pasto largo con desbrozadora a bencina en patio de casa chilena',
     fields: {
       brand: 'Maestro Víctor',
       brandPlaceholder: 'Nombre del maestro o servicio',
-      badge: 'PRESUPUESTO GRATIS',
-      title: 'CORTE DE PASTO CON DESBROZADORA',
-      subtitle: 'Limpieza de sitios, patios y parcelas. Trabajo rápido y parejo en tu sector.',
-      bullets: [
-        'Desbroce de pasto largo y maleza',
-        'Orillado limpio y retiro de restos',
-        'Envía foto por WhatsApp y cotiza hoy',
-      ],
-      contact: 'Agenda hoy · +56 9 0000 0000',
+      badge: 'COTIZA GRATIS',
+      title: 'TU PATIO IMPECABLE EN 1 DÍA',
+      subtitle: 'Sitios, patios y parcelas. Llego hoy mismo a tu sector.',
+      bullets: ['Pasto largo y maleza', 'Orillado parejo', 'Retiro de restos'],
+      contact: '+56 9 0000 0000',
     },
   },
   {
     id: 'canones',
     shortName: '3. Cañones y Leña',
     category: 'Limpieza real de cañón con escobillón',
-    layout: 'food',
+    layout: 'topband',
     defaultPaletteId: 'urban-terracotta',
     defaultBg: './backgrounds/plantilla-3-canones-lena.jpg',
-    defaultZoom: 108,
-    defaultShiftY: -8,
-    defaultOverlay: 22,
+    defaultZoom: 100,
+    defaultShiftY: 10,
+    defaultOverlay: 0,
     sceneIdea: 'Técnico con guantes y mascarilla limpiando cañón metálico negro de estufa a leña con escobillón deshollinador en casa chilena',
     fields: {
       brand: 'Calor Seguro',
       brandPlaceholder: 'Nombre del servicio',
-      badge: 'LIMPIEZA PROFUNDA',
-      title: 'LIMPIEZA DE CAÑONES Y ESTUFAS',
-      subtitle: 'Deshollinado completo a domicilio con paño protector. Sin ensuciar tu casa.',
-      bullets: [
-        'Limpieza de cañón, codos y gorro',
-        'Revisión de tiraje y sellado seguro',
-        'Picado y ordenado de leña opcional',
-      ],
-      contact: 'WhatsApp +56 9 0000 0000',
+      badge: 'AGENDA ANTES DEL FRÍO',
+      title: 'CAÑÓN LIMPIO, CASA SEGURA',
+      subtitle: 'Tu estufa tira como nueva y sin ensuciar tu casa.',
+      bullets: ['Cañón, codos y gorro', 'Revisión de tiraje', 'Leña a pedido'],
+      contact: '+56 9 0000 0000',
     },
   },
   {
     id: 'aseo',
     shortName: '4. Aseo de Casas',
     category: 'Limpieza a domicilio por día u hora',
-    layout: 'tech',
+    layout: 'ticket',
     defaultPaletteId: 'clean-aqua',
     defaultBg: './backgrounds/plantilla-4-aseo.jpg',
     defaultZoom: 106,
     defaultShiftY: -6,
-    defaultOverlay: 12,
+    defaultOverlay: 0,
     sceneIdea: 'Departamento o casa chilena ordenada y reluciente después del aseo, mesón de cocina limpio con paño de microfibra y rociador',
     fields: {
       brand: 'Sra. Carmen Aseo',
       brandPlaceholder: 'Nombre de la persona o servicio',
-      badge: 'POR DÍA O HORA',
-      title: 'ASEO DE CASAS Y DEPARTAMENTOS',
-      subtitle: 'Limpieza profunda, ordenada y confiable. Casas particulares y oficinas.',
-      bullets: [
-        'Cocina, baños, vidrios y pisos a fondo',
-        'Aseo general por día o media jornada',
-        'Responsabilidad y buenas referencias',
-      ],
-      contact: 'Reserva por WhatsApp · +56 9 0000 0000',
+      badge: 'CUPOS ESTA SEMANA',
+      title: 'TU CASA RELUCIENTE SIN MOVER UN DEDO',
+      subtitle: 'Aseo profundo por día o por hora. Confianza total.',
+      bullets: ['Cocina y baños a fondo', 'Vidrios y pisos', 'Con referencias'],
+      contact: '+56 9 0000 0000',
     },
   },
   {
     id: 'maestro',
     shortName: '5. Gasfitería / Lavadoras',
     category: 'Maestro técnico con llave en terreno',
-    layout: 'tech',
+    layout: 'stamp',
     defaultPaletteId: 'tech-cobalt',
     defaultBg: './backgrounds/plantilla-5-maestro.jpg',
     defaultZoom: 102,
-    defaultShiftY: -2,
-    defaultOverlay: 12,
+    defaultShiftY: 8,
+    defaultOverlay: 0,
     sceneIdea: 'Maestro técnico chileno ajustando llave de agua de lavadora con llave francesa y bolso de herramientas en logia chilena real',
     fields: {
       brand: 'Maestro Don Luis',
       brandPlaceholder: 'Nombre del maestro',
       badge: 'VISITA EN EL DÍA',
-      title: 'GASFITERÍA Y LAVADORAS',
-      subtitle: 'Arreglos rápidos en tu hogar. Presupuesto claro antes de empezar y garantía.',
-      bullets: [
-        'Fugas de agua, llaves, WC y cañerías',
-        'Instalación y reparación de lavadoras',
-        'Destape de desagües y mantención general',
-      ],
-      contact: 'WhatsApp +56 9 0000 0000',
+      title: 'GASFÍTER EN TU CASA HOY MISMO',
+      subtitle: 'Fugas, lavadoras y destapes resueltos a la primera.',
+      bullets: ['Fugas y llaves', 'Lavadoras', 'Destapes'],
+      contact: '+56 9 0000 0000',
     },
   },
   {
     id: 'fletes',
     shortName: '6. Fletes y Mudanzas',
     category: 'Camioneta para traslados en tu ciudad',
-    layout: 'fletes',
+    layout: 'side',
     defaultPaletteId: 'agency-navy',
     defaultBg: './backgrounds/plantilla-6-fletes.jpg',
-    defaultZoom: 108,
-    defaultShiftY: 8,
-    defaultOverlay: 14,
+    defaultZoom: 100,
+    defaultShiftY: -4,
+    defaultOverlay: 0,
     sceneIdea: 'Camioneta blanca pick-up cargada con cajas de mudanza cerradas y frazadas protectoras en calle residencial chilena de día',
     fields: {
       brand: 'Fletes Express',
       brandPlaceholder: 'Nombre del transporte',
-      badge: 'COTIZA AL TIRO',
-      title: 'FLETES Y MUDANZAS EN TU COMUNA',
-      subtitle: 'Traslados seguros, puntuales y cuidadosos. Camioneta amplia disponible hoy.',
-      bullets: [
-        'Cambios de casa, piezas y oficinas',
-        'Retiro de compras y electrodomésticos',
-        'Carguío cuidadoso con frazadas y amarre',
-      ],
-      contact: 'Cotiza por WhatsApp · +56 9 0000 0000',
+      badge: 'DISPONIBLE HOY',
+      title: 'FLETES Y MUDANZAS AL TIRO',
+      subtitle: 'Tus cosas llegan enteras y a la hora.',
+      bullets: ['Cambios de casa', 'Retiro de compras', 'Carga con amarre'],
+      contact: '+56 9 0000 0000',
     },
   },
   {
     id: 'comida',
     shortName: '7. Comida / Completos',
     category: 'Promo del día / colaciones',
-    layout: 'food',
+    layout: 'promo',
     defaultPaletteId: 'food-fire',
     defaultBg: './backgrounds/plantilla-7-comida.jpg',
     defaultZoom: 106,
-    defaultOverlay: 32,
+    defaultOverlay: 0,
     sceneIdea: 'Dos completos italianos chilenos bien cargados con palta fresca, tomate picado y mayo junto a papas fritas doradas',
     fields: {
       brand: 'Ruta Sabor',
       brandPlaceholder: 'Nombre del local o emprendimiento',
       badge: 'SOLO $8.990',
       title: '2 COMPLETOS + PAPAS + BEBIDA',
-      subtitle: 'Promo fin de semana: italianos gigantes con palta fresca y papas grandes.',
-      bullets: [
-        'Preparados al momento, pan calentito',
-        'Retiro rápido sin esperas',
-        'Delivery directo en todo el sector',
-      ],
-      contact: 'Pide al WhatsApp · +56 9 0000 0000',
+      subtitle: 'Los italianos más cargados del sector. Pide antes que se acaben.',
+      bullets: ['Pan calentito', 'Retiro sin espera', 'Delivery al sector'],
+      contact: 'Pide al +56 9 0000 0000',
     },
   },
 ];
@@ -371,94 +363,95 @@ export function buildLocalSalesCopy(state, channelId) {
   const bullets = state.bullets.map((b) => b.trim()).filter(Boolean);
   const badge = state.badge.trim();
   const contact = state.contact.trim() || 'Escríbenos por WhatsApp';
-  const bulletText = bullets.map((b) => `• ${b}`).join('\n');
+  const bulletText = bullets.map((b) => `✅ ${b}`).join('\n');
 
   if (state.templateId === 'propio') {
+    const isMl = state.agencyPack === 'ml';
+    const p1 = isMl ? '$10.000' : '$8.000';
+    const p2 = isMl ? '$12.000' : '$10.000';
+    const p3 = isMl ? '$18.000' : '$15.000';
+
     if (channelId === 'gancho-muestra') {
-      return `Hola, ¿qué tal? Vi tu aviso recién en el grupo y te armé esta muestra de flyer con tus datos para que tu publicación llame más la atención en celular (te la mando con marca de agua "MUESTRA" para que la veas primero).
+      return `Hola, ¿qué tal? Vi tu aviso en el grupo y te armé esta muestra con tus datos. Así se ve un aviso que la gente SÍ se detiene a mirar (va con marca de agua "MUESTRA" para que la veas primero).
 
-Si te gusta cómo quedó, hoy mismo te la entrego limpia en alta calidad + el texto de venta listo para publicar por $8.000 (o por $10.000 te entrego el combo completo: cuadrado para Facebook + vertical para Estados de WhatsApp + texto).
+Con este diseño vas a recibir muchos más mensajes que con el aviso actual. Te lo entrego limpio hoy mismo + el texto de venta listo para pegar por ${p1}, o el combo Facebook + Estado de WhatsApp por ${p2}.
 
-¿Le cambiamos algún teléfono o precio para dejártela lista?`;
+¿Te lo dejo listo con tu número para que empieces a recibir clientes hoy?`;
     }
 
     if (channelId === 'yapo-ml') {
-      const isMl = state.agencyPack === 'ml';
       return `${title} — ${brand}
 
-Dale otra imagen a tu negocio o servicio y deja atrás los avisos planos o los flyers llenos de texto que marean y nadie lee en el celular.
+¿Publicas y nadie te escribe? El problema no es tu servicio, es tu aviso. Un flyer claro y llamativo hace que te escriban todos los días.
 
-En ${brand} diseñamos flyers claros, ordenados y 100% legibles + el texto de venta redactado listo para copiar y publicar.
+En ${brand} te entregamos un aviso ganador + el texto de venta listo para publicar:
+✅ 1 Flyer + texto de venta: ${p1}
+✅ Combo Facebook + Estado WhatsApp + texto: ${p2}
+✅ Pack 2 avisos distintos + textos: ${p3}
 
-Opciones disponibles (entrega hoy mismo / menos de 24 horas):
-• 1 Flyer profesional + texto de venta: ${isMl ? '$10.000' : '$8.000'}
-• Combo Facebook + Estado WhatsApp + texto: ${isMl ? '$12.000' : '$10.000'}
-• Pack 2 Avisos distintos + textos listos: ${isMl ? '$18.000' : '$15.000'}
-
-Ideal para: corte de pasto con desbrozadora, limpieza de cañones, leña, aseo a domicilio, gasfitería, fletes, lavadoras y comida casera.
-Servicio 100% digital a todo Chile (incluye hasta 2 ajustes simples).`;
+⚡ Listo HOY mismo. Diseño único para tu negocio, nadie más tendrá el mismo.
+Ideal para: corte de pasto, cañones, leña, aseo, gasfitería, fletes, comida y cualquier emprendimiento.`;
     }
 
     if (channelId === 'whatsapp') {
-      return `Hola, ¿qué tal? Gracias por escribirme. Te mando unos ejemplos para que veas el estilo limpio que hacemos en ${brand} (cero diseños enredados).
+      return `¡Hola! Gracias por escribir 🙌 Te mando ejemplos de avisos que hacemos en ${brand}: claros, llamativos y hechos para que te llegue más gente.
 
-Un flyer claro + el texto de venta listo para copiar sale $8.000, y por $10.000 te llevas el combo completo (formato cuadrado para Facebook + vertical para Estados de WhatsApp + texto), listo hoy mismo.
+Flyer + texto de venta listo para pegar: ${p1}
+Combo Facebook + Estado WhatsApp: ${p2}
+Te lo entrego HOY.
 
-Cuéntame, ¿de qué es tu servicio o qué quieres promocionar?`;
+Cuéntame, ¿qué servicio o producto quieres vender?`;
     }
 
-    // facebook default para propio
-    return `Que tu aviso no se vea simple: dale otro look a tus publicaciones.
+    return `🚀 ¿PUBLICAS Y NADIE TE ESCRIBE? Tu aviso es el problema.
 
-Hoy los grupos están llenos de avisos de puro texto que nadie mira o flyers hechos a la rápida con letras raras que marean. Si tu publicación no se entiende en 3 segundos en el celular, la gente pasa de largo.
+Los grupos están llenos de avisos con mucho texto que nadie lee. La gente pasa de largo en 2 segundos. Con un flyer bien hecho, te detienen, te entienden y te escriben.
 
-En ${brand} te diseñamos flyers claros, ordenados y llamativos + el texto de venta listo para publicar en Facebook y WhatsApp:
-
+En ${brand} te hacemos un aviso ganador que te trae clientes:
 ${bulletText}
 
-Entrega en el día (incluye hasta 2 ajustes).
-Sirve para cualquier oficio: corte de pasto, limpieza de cañones, leña, aseo de casas, gasfitería, fletes, lavadoras, comida casera y pymes.
+⚡ Listo HOY. Diseño único para tu negocio.
+👉 Corte de pasto, cañones, aseo, gasfitería, fletes, comida… ¡lo que vendas!
 
-Escríbeme directo aquí: ${contact}`;
+Escríbeme ahora y empieza a recibir mensajes: ${contact}`;
   }
 
-  // Para cualquier plantilla de oficio / cliente (desbrozadora, cañones, aseo, maestro, fletes, comida)
+  // Plantillas de clientes (oficios)
   if (channelId === 'gancho-muestra') {
-    return `Hola, ¿cómo estás? Vi tu publicación ofreciendo "${title.toLowerCase()}" y me tomé unos minutos para armarte esta muestra sin compromiso, pensada para que se lea clarito en celular y frene la vista cuando la gente revisa Facebook.
+    return `Hola, ¿cómo estás? Vi tu publicación de "${title.toLowerCase()}" y te armé esta muestra para que tu aviso destaque por sobre todos los demás del grupo.
 
-Si te sirve, hoy mismo te la entrego sin la marca de agua "MUESTRA" + el texto de venta redactado listo para copiar por $8.000 (o por $10.000 en los dos formatos: Facebook y Estados de WhatsApp).
+Con un diseño así la gente se detiene, entiende al tiro lo que haces y te escribe. Te lo entrego hoy sin la marca de agua "MUESTRA" + el texto de venta listo para pegar por $8.000 (o $10.000 con el formato para Estados de WhatsApp).
 
-¿Te gustaría que le ajustemos tu nombre, comuna o teléfono para dejártelo listo?`;
+¿Te lo dejo listo con tu número y tu comuna?`;
   }
 
   if (channelId === 'yapo-ml') {
-    return `${title}${badge ? ` (${badge})` : ''} — ${brand}
+    return `${title}${badge ? ` — ${badge}` : ''} | ${brand}
 
 ${subtitle}
 
-¿Qué incluye nuestro servicio?
 ${bulletText}
 
-Atención responsable, rápida y con trato directo.
-${contact}`;
+⭐ El servicio que tus vecinos recomiendan.
+📲 Escribe ahora y te respondo al tiro: ${contact}`;
   }
 
   if (channelId === 'whatsapp') {
-    return `Hola, gracias por comunicarte con ${brand}. Realizamos ${title.toLowerCase()}.
+    return `¡Hola! Gracias por escribir a ${brand} 🙌
 
 ${bulletText}
 
-Cuéntanos en qué sector/comuna estás o mándanos una foto para darte el valor exacto al tiro.`;
+Mándame una foto o dime tu comuna y te doy el precio al tiro. ¡Tengo horas disponibles esta semana!`;
   }
 
-  // Publicación para Grupos de Facebook para el cliente
-  return `${title}${badge ? ` — ${badge}` : ''}
+  return `🔥 ${title}${badge ? ` — ${badge}` : ''}
 
 ${subtitle}
 
-En ${brand} te ayudamos con:
 ${bulletText}
 
-Atención seria, puntual y directa en tu sector.
-Consultas y reservas directo aquí: ${contact}`;
+⭐ Trabajo garantizado. Cientos de vecinos ya confían en ${brand}.
+⏰ Cupos limitados esta semana, ¡reserva el tuyo!
+
+📲 Escribe AHORA: ${contact}`;
 }

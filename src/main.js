@@ -19,6 +19,7 @@ import {
   AGENCY_PRICE_PACKS,
   BRAND_SUGGESTIONS,
   FORMATS,
+  LAYOUTS,
   PALETTES,
   SALES_CHANNELS,
   TEMPLATES,
@@ -79,6 +80,7 @@ function cloneTemplateState(template, currentFormat = 'square', currentWatermark
     usePhoto: true,
     zoom: template.defaultZoom,
     shiftY: template.defaultShiftY || 0,
+    shiftX: template.defaultShiftX || 0,
     overlay: template.defaultOverlay,
     watermark: currentWatermark,
     agencyPack: 'fb',
@@ -155,7 +157,28 @@ function buildAppShell() {
 
             <section class="control-section">
               <div class="section-heading">
-                <h2 class="section-title">2. Formato de salida</h2>
+                <h2 class="section-title">2. Estilo de diseño</h2>
+                <span class="section-hint">Cada cliente con un look distinto</span>
+              </div>
+              <div class="layout-grid" id="layout-list">
+                ${LAYOUTS.map(
+                  (lay) => `
+                  <button type="button" class="layout-btn" data-layout-id="${lay.id}" title="${lay.hint}">
+                    <span class="layout-mini layout-mini-${lay.id}" aria-hidden="true"><i></i><b></b></span>
+                    <span class="layout-name">${lay.name}</span>
+                  </button>
+                `
+                ).join('')}
+              </div>
+              <p class="layout-hint" id="layout-hint"></p>
+              <button type="button" id="btn-shuffle-design" class="btn-accent-outline">
+                Variar diseño (otro estilo + otros colores)
+              </button>
+            </section>
+
+            <section class="control-section">
+              <div class="section-heading">
+                <h2 class="section-title">3. Formato de salida</h2>
               </div>
               <div class="format-grid" id="format-list">
                 ${Object.values(FORMATS)
@@ -177,8 +200,8 @@ function buildAppShell() {
 
             <section class="control-section">
               <div class="section-heading">
-                <h2 class="section-title">3. Textos del flyer</h2>
-                <span class="section-hint">Directo y sin relleno</span>
+                <h2 class="section-title">4. Textos del flyer</h2>
+                <span class="section-hint">Menos palabras = más clientes</span>
               </div>
 
               <div class="field-stack">
@@ -208,19 +231,19 @@ function buildAppShell() {
 
                 <div class="field-group">
                   <label class="field-label" for="input-title">Título principal</label>
-                  <input id="input-title" class="field-input" type="text" maxlength="55" />
+                  <input id="input-title" class="field-input" type="text" maxlength="48" />
                 </div>
 
                 <div class="field-group">
                   <label class="field-label" for="input-subtitle">Subtítulo corto</label>
-                  <textarea id="input-subtitle" class="field-textarea" rows="2" maxlength="115"></textarea>
+                  <textarea id="input-subtitle" class="field-textarea" rows="2" maxlength="80"></textarea>
                 </div>
 
                 <div class="field-group">
-                  <label class="field-label" for="input-bullet-1">3 viñetas cortas (usa "· $valor" para destacar precio)</label>
-                  <input id="input-bullet-1" class="field-input" type="text" maxlength="55" placeholder="Viñeta 1" />
-                  <input id="input-bullet-2" class="field-input" type="text" maxlength="55" placeholder="Viñeta 2" />
-                  <input id="input-bullet-3" class="field-input" type="text" maxlength="55" placeholder="Viñeta 3" />
+                  <label class="field-label" for="input-bullet-1">3 viñetas de 2 a 4 palabras (usa "· $valor" para precio)</label>
+                  <input id="input-bullet-1" class="field-input" type="text" maxlength="40" placeholder="Viñeta 1" />
+                  <input id="input-bullet-2" class="field-input" type="text" maxlength="40" placeholder="Viñeta 2" />
+                  <input id="input-bullet-3" class="field-input" type="text" maxlength="40" placeholder="Viñeta 3" />
                 </div>
 
                 <div class="field-group">
@@ -232,7 +255,7 @@ function buildAppShell() {
 
             <section class="control-section">
               <div class="section-heading">
-                <h2 class="section-title">4. Paleta de colores</h2>
+                <h2 class="section-title">5. Paleta de colores</h2>
               </div>
               <div class="palette-grid" id="palette-list">
                 ${PALETTES.map(
@@ -256,7 +279,7 @@ function buildAppShell() {
 
             <section class="control-section">
               <div class="section-heading">
-                <h2 class="section-title">5. Foto de fondo</h2>
+                <h2 class="section-title">6. Foto de fondo</h2>
               </div>
               <div class="bg-actions-row">
                 <label class="btn-upload" for="input-bg-file">
@@ -286,6 +309,22 @@ function buildAppShell() {
 
               <div class="slider-group">
                 <div class="slider-header">
+                  <label for="range-shift-y">Mover foto arriba / abajo</label>
+                  <span class="slider-value" id="val-shift-y">0</span>
+                </div>
+                <input id="range-shift-y" class="range-input" type="range" min="-30" max="30" step="1" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="range-shift-x">Mover foto izquierda / derecha</label>
+                  <span class="slider-value" id="val-shift-x">0</span>
+                </div>
+                <input id="range-shift-x" class="range-input" type="range" min="-30" max="30" step="1" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
                   <label for="range-overlay">Oscurecimiento para lectura</label>
                   <span class="slider-value" id="val-overlay">40%</span>
                 </div>
@@ -295,7 +334,7 @@ function buildAppShell() {
 
             <section class="control-section">
               <div class="section-heading">
-                <h2 class="section-title">6. Protección de muestra</h2>
+                <h2 class="section-title">7. Protección de muestra</h2>
               </div>
               <label class="switch-row" for="toggle-watermark">
                 <span class="switch-copy">
@@ -501,6 +540,12 @@ function syncControlsFromState() {
     btn.classList.toggle('is-active', btn.dataset.formatId === state.format);
   });
 
+  document.querySelectorAll('[data-layout-id]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.layoutId === state.layout);
+  });
+  const activeLayout = LAYOUTS.find((l) => l.id === state.layout);
+  document.querySelector('#layout-hint').textContent = activeLayout ? activeLayout.hint : '';
+
   document.querySelectorAll('[data-palette-id]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.paletteId === state.paletteId);
   });
@@ -532,6 +577,10 @@ function syncControlsFromState() {
 
   document.querySelector('#range-zoom').value = String(state.zoom);
   document.querySelector('#val-zoom').textContent = `${state.zoom}%`;
+  document.querySelector('#range-shift-y').value = String(state.shiftY);
+  document.querySelector('#val-shift-y').textContent = String(state.shiftY);
+  document.querySelector('#range-shift-x').value = String(state.shiftX);
+  document.querySelector('#val-shift-x').textContent = String(state.shiftX);
   document.querySelector('#range-overlay').value = String(state.overlay);
   document.querySelector('#val-overlay').textContent = `${state.overlay}%`;
   document.querySelector('#btn-bg-default').classList.toggle('is-active', state.usePhoto && !state.customBg);
@@ -591,7 +640,7 @@ function renderPreview() {
 
   inner.innerHTML = renderFlyerMarkup(state, getActiveBgSrc());
   const canvasEl = inner.querySelector('#flyer-canvas');
-  applyCoverImageGeometry(canvasEl, state.zoom, state.shiftY);
+  applyCoverImageGeometry(canvasEl, state.zoom, state.shiftY, state.shiftX);
   updatePreviewScale();
 }
 
@@ -661,6 +710,29 @@ function bindEvents() {
     state.format = btn.dataset.formatId;
     syncControlsFromState();
     renderPreview();
+  });
+
+  // Estilo de diseño
+  document.querySelector('#layout-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-layout-id]');
+    if (!btn) return;
+    state.layout = btn.dataset.layoutId;
+    syncControlsFromState();
+    renderPreview();
+  });
+
+  // Variar diseño: otro estilo + otra paleta (para no repetir aviso entre clientes)
+  document.querySelector('#btn-shuffle-design').addEventListener('click', () => {
+    const pick = (list, current) => {
+      const options = list.filter((item) => item.id !== current);
+      return options[Math.floor(Math.random() * options.length)].id;
+    };
+    state.layout = pick(LAYOUTS, state.layout);
+    state.paletteId = pick(PALETTES, state.paletteId);
+    syncControlsFromState();
+    renderPreview();
+    const lay = LAYOUTS.find((l) => l.id === state.layout);
+    showToast(`Nuevo look: ${lay.name}. Si tapa algo, mueve la foto en la sección 6.`);
   });
 
   // Paleta
@@ -746,6 +818,7 @@ function bindEvents() {
       state.usePhoto = true;
       state.zoom = 100;
       state.shiftY = 0;
+      state.shiftX = 0;
       syncControlsFromState();
       renderPreview();
       showToast('Foto cargada. Ajusta zoom y oscurecimiento si lo necesitas.');
@@ -759,6 +832,7 @@ function bindEvents() {
     state.usePhoto = true;
     state.zoom = tpl.defaultZoom;
     state.shiftY = tpl.defaultShiftY || 0;
+    state.shiftX = tpl.defaultShiftX || 0;
     document.querySelector('#input-bg-file').value = '';
     syncControlsFromState();
     renderPreview();
@@ -774,7 +848,19 @@ function bindEvents() {
     state.zoom = Number(e.target.value);
     document.querySelector('#val-zoom').textContent = `${state.zoom}%`;
     const canvasEl = document.querySelector('#flyer-canvas');
-    applyCoverImageGeometry(canvasEl, state.zoom, state.shiftY);
+    applyCoverImageGeometry(canvasEl, state.zoom, state.shiftY, state.shiftX);
+  });
+
+  document.querySelector('#range-shift-y').addEventListener('input', (e) => {
+    state.shiftY = Number(e.target.value);
+    document.querySelector('#val-shift-y').textContent = String(state.shiftY);
+    applyCoverImageGeometry(document.querySelector('#flyer-canvas'), state.zoom, state.shiftY, state.shiftX);
+  });
+
+  document.querySelector('#range-shift-x').addEventListener('input', (e) => {
+    state.shiftX = Number(e.target.value);
+    document.querySelector('#val-shift-x').textContent = String(state.shiftX);
+    applyCoverImageGeometry(document.querySelector('#flyer-canvas'), state.zoom, state.shiftY, state.shiftX);
   });
 
   document.querySelector('#range-overlay').addEventListener('input', (e) => {
@@ -905,6 +991,7 @@ function bindEvents() {
       state.usePhoto = true;
       state.zoom = 100;
       state.shiftY = 0;
+      state.shiftX = 0;
       syncControlsFromState();
       renderPreview();
       setStatusNote('#image-ai-status', 'Foto generada y aplicada en tu flyer.', 'ok');

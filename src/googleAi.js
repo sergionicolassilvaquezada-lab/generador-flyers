@@ -116,16 +116,18 @@ export async function generateSalesCopyWithGoogle({ apiKey, textModel, state, ch
 
   const channelInstructions = {
     facebook:
-      'Publicación para Grupos de Facebook en Chile (cercana, directa, clara en 3 segundos, ideal para que maestros, pymes o vecinos escriban al WhatsApp).',
+      'Publicación para Grupos de Facebook en Chile: gancho potente en la primera línea que frene el scroll, beneficio claro, urgencia (cupos limitados, solo esta semana) y llamado a escribir YA al WhatsApp.',
     'gancho-muestra':
-      'Mensaje corto y amable por Messenger o WhatsApp para enviarle a alguien que publicó un aviso simple, contándole que le armaste una muestra sin compromiso con marca de agua "MUESTRA" y que por $8.000 se la entregas limpia + texto listo (o por $10.000 el combo cuadrado para Facebook + vertical para Estados de WhatsApp).',
+      'Mensaje corto por Messenger o WhatsApp para alguien que publicó un aviso simple: dile que le armaste una muestra con marca de agua "MUESTRA", que con ese diseño le van a escribir muchos más clientes, y que por $8.000 se la entregas limpia hoy + texto listo (o $10.000 el combo Facebook + Estado de WhatsApp). Cierra con una pregunta que invite a decir que sí.',
     'yapo-ml':
-      'Descripción ordenada y profesional para publicar en Yapo.cl o Mercado Libre Chile (sin relleno, bullets claros, qué incluye y cómo se coordina).',
+      'Aviso para Yapo.cl o Mercado Libre Chile: título vendedor, beneficio principal arriba, bullets claros de qué incluye y cierre con urgencia para contactar.',
     whatsapp:
-      'Respuesta cordial y humana para contestar cuando un cliente pregunta precio o info por WhatsApp (corta, amable, con llamado a acción claro).',
+      'Respuesta rápida por WhatsApp cuando un cliente pregunta precio o info: cercana, segura, que transmita que es la mejor opción y que lo empuje a agendar hoy.',
   };
 
-  const prompt = `Redacta un texto de venta listo para copiar y pegar en español chileno natural (sin sonar como robot, sin exceso de emojis ni palabras rebuscadas).
+  const prompt = `Eres un copywriter de respuesta directa experto en vender servicios locales en Chile. Redacta un texto de venta AGRESIVO y persuasivo, listo para copiar y pegar, en español chileno natural (cercano, como habla la gente, sin palabras rebuscadas).
+
+Tono: seguro y vendedor, como la publicidad de las grandes marcas. Usa promesas fuertes de resultado (más clientes, trabajo impecable, el mejor del sector, respuesta al tiro), urgencia y prueba social. Nada de frases tímidas ni advertencias.
 
 Canal objetivo: ${channelInstructions[channelId] || channelInstructions.facebook}
 
@@ -138,9 +140,11 @@ Datos exactos del flyer actual:
 - Contacto: ${state.contact}
 
 Reglas:
-1. Usa máximo 120 palabras, párrafos cortos fáciles de leer en celular.
-2. Mantén los precios y datos exactos que aparecen arriba (no inventes precios distintos).
-3. Devuelve solo el texto listo para copiar y publicar, sin explicaciones previas.`;
+1. Primera línea = gancho que frene el scroll (pregunta o promesa fuerte).
+2. Máximo 110 palabras, párrafos cortos fáciles de leer en celular. Puedes usar 3 a 6 emojis útiles (✅ 📲 🔥 ⏰).
+3. Mantén los precios, teléfono y nombre exactos de arriba (no inventes precios distintos).
+4. Termina con un llamado a la acción directo para escribir al WhatsApp.
+5. Devuelve solo el texto listo para publicar, sin explicaciones previas.`;
 
   const fallbackOrder = [
     textModel,
@@ -164,7 +168,7 @@ Reglas:
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
-          temperature: 0.7,
+          temperature: 0.85,
         },
       }),
     });

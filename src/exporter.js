@@ -126,7 +126,7 @@ export async function exportFlyerPng(state, rawBgSrc) {
       if (typeof img.decode === 'function') {
         await img.decode().catch(() => {});
       }
-      applyCoverImageGeometry(exportNode, state.zoom, state.shiftY);
+      applyCoverImageGeometry(exportNode, state.zoom, state.shiftY, state.shiftX);
     }
 
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

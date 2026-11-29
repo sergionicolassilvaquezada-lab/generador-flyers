@@ -1,7 +1,13 @@
 /* =========================================================
    CANVAS BASE (1080x1080 y 1080x1920 exactos)
+   Regla de oro: la FOTO del trabajo manda. El texto ocupa
+   ~25-38% del lienzo y siempre en bloques compactos.
    ========================================================= */
 .flyer-canvas {
+  --u: 1px;
+  --pad: 52px;
+  --pad-top: 52px;
+  --pad-bottom: 52px;
   position: relative;
   overflow: hidden;
   background-color: var(--flyer-bg, #0b192c);
@@ -12,13 +18,30 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Vertical (Estados de WhatsApp): letras un poco más grandes y
+   márgenes que esquivan la barra superior/inferior de WhatsApp. */
+.flyer-canvas[data-format='vertical'] {
+  --u: 1.14px;
+  --pad: 60px;
+  --pad-top: 150px;
+  --pad-bottom: 170px;
+}
+
 .flyer-canvas *,
 .flyer-canvas *::before,
 .flyer-canvas *::after {
   box-sizing: border-box;
 }
 
-/* Fondo, imagen y capa de contraste */
+.flyer-canvas ul,
+.flyer-canvas p,
+.flyer-canvas h1 {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Fondo, imagen y capas de contraste */
 .flyer-bg-frame {
   position: absolute;
   inset: 0;
@@ -30,9 +53,6 @@
 .flyer-ambient-bg {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.05) 0%, transparent 42%);
   z-index: 1;
 }
 
@@ -53,7 +73,7 @@
 .flyer-scrim {
   position: absolute;
   inset: 0;
-  background-color: rgba(var(--flyer-scrim-rgb, 8, 19, 34), var(--flyer-overlay-alpha, 0.4));
+  background-color: rgba(var(--flyer-scrim-rgb, 8, 19, 34), var(--flyer-overlay-alpha, 0.1));
   z-index: 3;
 }
 
@@ -64,823 +84,736 @@
   pointer-events: none;
 }
 
-.flyer-safe-area {
-  position: relative;
+.fx-layer {
+  position: absolute;
+  inset: 0;
   z-index: 10;
-  width: 100%;
-  height: 100%;
-  padding: 58px 62px;
+}
+
+.fx-area {
+  position: absolute;
+  inset: 0;
+  padding: var(--pad-top) var(--pad) var(--pad-bottom);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.flyer-canvas[data-format='vertical'] .flyer-safe-area {
-  padding: 132px 66px 144px;
-}
-
-/* =========================================================
-   BLOQUES BASE COMPARTIDOS (Máx. 4 bloques cortos)
-   ========================================================= */
-.flyer-block-header {
+.fx-row-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
 }
 
-.flyer-brand-pill {
+.fx-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(16 * var(--u));
+}
+
+/* =========================================================
+   PIEZAS BASE
+   ========================================================= */
+.fx-brand {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 24px;
-  border-radius: 999px;
-  background-color: var(--flyer-surface-solid);
-  color: var(--flyer-text);
-  border: 1.5px solid var(--flyer-border);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  gap: 10px;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: calc(22 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.flyer-brand-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+.fx-brand-mark {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 3px;
   background-color: var(--flyer-accent);
   flex-shrink: 0;
 }
 
-.flyer-brand-text {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.flyer-offer-badge {
+.fx-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 15px 28px;
-  border-radius: 16px;
+  padding: calc(11 * var(--u)) calc(20 * var(--u));
+  border-radius: 10px;
   background-color: var(--flyer-accent);
   color: var(--flyer-accent-text);
   font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  font-size: 26px;
+  font-size: calc(21 * var(--u));
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  line-height: 1.1;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  line-height: 1.05;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.flyer-block-hero {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.flyer-title {
-  margin: 0;
+.fx-title {
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-  word-break: break-word;
-}
-
-.flyer-subtitle {
-  margin: 0;
-  font-weight: 500;
-  line-height: 1.32;
-}
-
-.flyer-bullets {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.flyer-bullet-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.flyer-bullet-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex: 1;
-  min-width: 0;
-}
-
-.flyer-check-icon {
-  width: 30px;
-  height: 30px;
-  color: var(--flyer-accent);
-  flex-shrink: 0;
-}
-
-.flyer-bullet-label {
-  font-size: 29px;
-  font-weight: 600;
-  line-height: 1.24;
-  color: var(--flyer-text);
-  flex: 1;
-}
-
-.flyer-bullet-price {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  font-size: 36px;
-  font-weight: 700;
   line-height: 1;
-  color: var(--flyer-price);
-  flex-shrink: 0;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
+  word-break: break-word;
+  text-wrap: balance;
+}
+
+.fx-sub {
+  font-weight: 500;
+  font-size: calc(25 * var(--u));
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.fx-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: calc(27 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
   white-space: nowrap;
 }
 
-.flyer-block-contact {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px 32px;
-  border-radius: 20px;
-  background-color: var(--flyer-cta);
-  color: var(--flyer-cta-text);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
-}
-
-.flyer-wa-icon {
-  width: 34px;
-  height: 34px;
+.fx-wa-icon {
+  width: 1.15em;
+  height: 1.15em;
   flex-shrink: 0;
 }
 
-.flyer-contact-text {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  font-size: 29px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  text-align: center;
+.fx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(9 * var(--u)) calc(16 * var(--u)) calc(9 * var(--u)) calc(12 * var(--u));
+  border-radius: 999px;
+  font-size: calc(21 * var(--u));
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.fx-chip-price {
+  color: var(--flyer-on-dark, var(--flyer-price));
+  font-weight: 800;
+}
+
+.fx-check {
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--flyer-on-dark, var(--flyer-accent));
+  flex-shrink: 0;
+}
+
+.fx-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: calc(21 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fx-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--flyer-accent);
+  display: inline-block;
 }
 
 /* =========================================================
-   PLANTILLA 1: AGENCIA (Mi propio anuncio)
+   1. AGENCY — Lista de precios editorial (Mi Anuncio)
    ========================================================= */
 .layout-agency .flyer-scrim-gradient {
   background: linear-gradient(
     180deg,
-    rgba(var(--flyer-scrim-rgb), 0.72) 0%,
-    rgba(var(--flyer-scrim-rgb), 0.42) 45%,
-    rgba(var(--flyer-scrim-rgb), 0.85) 100%
+    rgba(var(--flyer-scrim-rgb), 0.28) 0%,
+    rgba(var(--flyer-scrim-rgb), 0.1) 34%,
+    rgba(var(--flyer-scrim-rgb), 0.86) 62%,
+    rgba(var(--flyer-scrim-rgb), 0.96) 100%
   );
 }
 
-.flyer-layout-agency {
-  gap: 34px;
+.layout-agency .fx-brand {
+  color: #ffffff;
+  padding: calc(10 * var(--u)) calc(16 * var(--u));
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.44);
 }
 
-.flyer-layout-agency .flyer-agency-main {
-  display: flex;
-  flex-direction: column;
-  gap: 34px;
-  margin: auto 0;
+.layout-agency .fx-brand-mark,
+.layout-fade .fx-brand-mark,
+.layout-stamp .fx-brand-mark,
+.layout-promo .fx-brand-mark,
+.layout-promo .fx-dot {
+  background-color: var(--flyer-on-dark, var(--flyer-accent));
 }
 
-.flyer-layout-agency .flyer-title {
+.layout-agency .fx-title {
   font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  font-size: 74px;
+  font-size: calc(70 * var(--u));
   font-weight: 700;
+  line-height: 0.98;
   color: var(--flyer-hero-text);
-  text-transform: uppercase;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  max-width: 900px;
 }
 
-.flyer-layout-agency .flyer-subtitle {
-  font-size: 31px;
+.layout-agency .fx-sub {
   color: var(--flyer-hero-muted);
-  max-width: 90%;
+  max-width: 820px;
 }
 
-.flyer-layout-agency .flyer-bullets-card {
-  background-color: var(--flyer-surface);
-  border: 2px solid var(--flyer-border);
-  border-left: 12px solid var(--flyer-accent);
-  border-radius: 26px;
-  padding: 28px 36px;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+.fx-pricelist {
+  width: 100%;
+  margin-top: calc(10 * var(--u)) !important;
+  border-top: 2px solid var(--flyer-on-dark, var(--flyer-accent));
 }
 
-.flyer-layout-agency .flyer-bullet-row {
-  padding: 18px 0;
-  border-bottom: 1.5px solid var(--flyer-border);
+.fx-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: calc(16 * var(--u)) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.flyer-layout-agency .flyer-bullet-row:first-child {
-  padding-top: 6px;
+.fx-price-label {
+  font-size: calc(26 * var(--u));
+  font-weight: 600;
+  color: #ffffff;
 }
 
-.flyer-layout-agency .flyer-bullet-row:last-child {
-  padding-bottom: 6px;
-  border-bottom: none;
+.fx-price-val {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: calc(36 * var(--u));
+  font-weight: 700;
+  color: var(--flyer-on-dark, var(--flyer-price));
+  white-space: nowrap;
+  letter-spacing: -0.02em;
 }
 
-.flyer-canvas[data-format='vertical'] .flyer-layout-agency {
-  gap: 48px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-agency .flyer-title {
-  font-size: 92px;
-  line-height: 0.96;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-agency .flyer-subtitle {
-  font-size: 36px;
-  max-width: 100%;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-agency .flyer-bullets-card {
-  padding: 40px 42px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-agency .flyer-bullet-row {
-  padding: 26px 0;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-agency .flyer-bullet-label {
-  font-size: 32px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-agency .flyer-bullet-price {
-  font-size: 42px;
+.layout-agency .fx-contact {
+  margin-top: calc(8 * var(--u));
+  padding: calc(14 * var(--u)) calc(24 * var(--u));
+  border-radius: 999px;
+  background-color: var(--flyer-cta);
+  color: var(--flyer-cta-text);
 }
 
 /* =========================================================
-   PLANTILLA 2: SERVICIO TÉCNICO (Lavadoras / Electricidad)
+   2. FADE — Foto limpia + pie degradado con chips
    ========================================================= */
-.layout-tech .flyer-scrim-gradient {
-  background: linear-gradient(
-    180deg,
-    rgba(var(--flyer-scrim-rgb), 0.35) 0%,
-    rgba(var(--flyer-scrim-rgb), 0.05) 35%,
-    rgba(var(--flyer-scrim-rgb), 0.55) 100%
-  );
+.layout-fade .flyer-scrim-gradient {
+  background: linear-gradient(180deg,
+    rgba(var(--flyer-scrim-rgb), 0.38) 0%,
+    rgba(var(--flyer-scrim-rgb), 0) 16%,
+    rgba(var(--flyer-scrim-rgb), 0) 46%,
+    rgba(var(--flyer-scrim-rgb), 0.78) 72%,
+    rgba(var(--flyer-scrim-rgb), 0.95) 100%);
 }
 
-.flyer-layout-tech {
-  padding: 46px 50px;
-  gap: 24px;
+.layout-fade .fx-brand {
+  color: #ffffff;
+  padding: calc(10 * var(--u)) calc(16 * var(--u));
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.42);
 }
 
-.flyer-canvas[data-format='vertical'] .flyer-layout-tech {
-  padding: 122px 54px 136px;
+.layout-fade .fx-title {
+  font-size: calc(62 * var(--u));
+  color: #ffffff;
+  max-width: 900px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
 
-.flyer-tech-spacer {
-  flex: 1;
-  min-height: 220px;
+.layout-fade .fx-sub {
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 860px;
 }
 
-.flyer-canvas[data-format='vertical'] .flyer-tech-spacer {
-  min-height: 520px;
+.layout-fade .fx-contact {
+  color: var(--flyer-on-dark, var(--flyer-accent));
+  margin-top: calc(4 * var(--u));
 }
 
-.flyer-tech-sheet {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--flyer-surface);
-  color: var(--flyer-text);
-  border-radius: 34px;
-  padding: 42px 44px 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.34);
-  border: 1.5px solid var(--flyer-border);
+/* =========================================================
+   3. SIDE — Panel lateral sólido con corte diagonal
+   ========================================================= */
+.layout-side .flyer-scrim-gradient {
+  background: none;
 }
 
-.flyer-sheet-accent-bar {
+.fx-side-panel {
   position: absolute;
   top: 0;
+  bottom: 0;
   left: 0;
-  right: 0;
-  height: 10px;
-  background-color: var(--flyer-accent);
-}
-
-.flyer-layout-tech .flyer-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 54px;
-  font-weight: 800;
+  width: 47%;
+  background-color: var(--flyer-surface-solid);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
   color: var(--flyer-text);
-  text-transform: uppercase;
 }
 
-.flyer-layout-tech .flyer-subtitle {
-  font-size: 27px;
-  color: var(--flyer-muted);
-}
-
-.flyer-layout-tech .flyer-bullets-card {
-  background-color: var(--flyer-card);
-  border-radius: 20px;
-  padding: 18px 24px;
-  border: 1px solid var(--flyer-border);
-}
-
-.flyer-layout-tech .flyer-bullets {
-  gap: 14px;
-}
-
-.flyer-layout-tech .flyer-bullet-label {
-  font-size: 26px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-tech-sheet {
-  padding: 52px 48px 46px;
-  gap: 32px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-tech .flyer-title {
-  font-size: 66px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-tech .flyer-subtitle {
-  font-size: 32px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-tech .flyer-bullet-label {
-  font-size: 31px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-tech .flyer-bullets {
-  gap: 20px;
-}
-
-/* =========================================================
-   PLANTILLA 3: JARDINERÍA (Corte de Pasto y Mantención)
-   ========================================================= */
-.layout-garden .flyer-scrim-gradient {
-  background: linear-gradient(
-    180deg,
-    rgba(var(--flyer-scrim-rgb), 0.30) 0%,
-    rgba(var(--flyer-scrim-rgb), 0.02) 40%,
-    rgba(var(--flyer-scrim-rgb), 0.58) 100%
-  );
-}
-
-.flyer-layout-garden {
-  padding: 46px 50px;
-  gap: 22px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-garden {
-  padding: 122px 54px 136px;
-}
-
-.flyer-garden-topbar {
-  background-color: var(--flyer-surface);
-  color: var(--flyer-text);
-  border: 2px solid var(--flyer-border);
-  border-radius: 24px;
-  padding: 16px 22px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
-}
-
-.flyer-garden-topbar .flyer-brand-pill {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 6px 8px;
-}
-
-.flyer-garden-window {
-  flex: 1;
-  min-height: 220px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-garden-window {
-  min-height: 500px;
-}
-
-.flyer-garden-sheet {
-  background-color: var(--flyer-surface);
-  color: var(--flyer-text);
-  border: 2px solid var(--flyer-border);
-  border-radius: 32px;
-  padding: 38px 42px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
-}
-
-.flyer-layout-garden .flyer-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 56px;
-  font-weight: 800;
-  color: var(--flyer-text);
-  text-transform: uppercase;
-}
-
-.flyer-layout-garden .flyer-subtitle {
-  font-size: 27px;
-  color: var(--flyer-muted);
-}
-
-.flyer-layout-garden .flyer-bullets {
-  gap: 14px;
-}
-
-.flyer-layout-garden .flyer-bullet-label {
-  font-size: 27px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-garden-sheet {
-  padding: 48px 46px;
-  gap: 32px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-garden .flyer-title {
-  font-size: 68px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-garden .flyer-subtitle {
-  font-size: 32px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-garden .flyer-bullet-label {
-  font-size: 31px;
-}
-
-/* =========================================================
-   PLANTILLA 4: BARBERÍA (Lujo Mate & Editorial)
-   ========================================================= */
-.layout-barber .flyer-scrim-gradient {
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(var(--flyer-scrim-rgb), 0.35) 0%,
-    rgba(var(--flyer-scrim-rgb), 0.85) 100%
-  );
-}
-
-.flyer-layout-barber {
-  padding: 44px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-barber {
-  padding: 120px 48px 136px;
-}
-
-.flyer-barber-frame {
-  width: 100%;
-  height: 100%;
-  border: 2.5px solid var(--flyer-border);
-  border-radius: 26px;
-  padding: 44px 48px;
-  background-color: rgba(var(--flyer-scrim-rgb), 0.42);
+.fx-side-inner {
+  position: absolute;
+  inset: 0;
+  padding: var(--pad) 22% var(--pad) var(--pad);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
 }
 
-.flyer-layout-barber .flyer-block-header.is-centered {
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.flyer-layout-barber .flyer-brand-pill {
-  background-color: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-  justify-content: center;
-}
-
-.flyer-layout-barber .flyer-brand-text {
-  color: var(--flyer-hero-text);
-  font-size: 28px;
-  letter-spacing: 0.16em;
-}
-
-.flyer-layout-barber .flyer-offer-badge {
-  border-radius: 999px;
-  padding: 12px 32px;
-  font-size: 25px;
-  letter-spacing: 0.08em;
-}
-
-.flyer-barber-center {
+.fx-side-head {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 24px;
-  margin: auto 0;
-}
-
-.flyer-layout-barber .flyer-title {
-  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
-  font-size: 96px;
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--flyer-hero-text);
-  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
-}
-
-.flyer-layout-barber .flyer-subtitle {
-  font-size: 29px;
-  color: var(--flyer-hero-muted);
-  max-width: 820px;
-}
-
-.flyer-barber-divider {
-  width: 140px;
-  height: 4px;
-  border-radius: 2px;
-  background-color: var(--flyer-accent);
-}
-
-.flyer-layout-barber .flyer-bullets-card {
-  width: 100%;
-  background-color: var(--flyer-surface);
-  border: 1.5px solid var(--flyer-border);
-  border-radius: 22px;
-  padding: 24px 34px;
-  text-align: left;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
-}
-
-.flyer-layout-barber .flyer-bullet-row {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--flyer-border);
-}
-
-.flyer-layout-barber .flyer-bullet-row:last-child {
-  border-bottom: none;
-}
-
-.flyer-layout-barber .flyer-bullet-label {
-  font-size: 28px;
-}
-
-.flyer-layout-barber .flyer-bullet-price {
-  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
-  font-size: 42px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-barber-frame {
-  padding: 58px 48px;
-  gap: 36px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-barber .flyer-title {
-  font-size: 118px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-barber .flyer-subtitle {
-  font-size: 35px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-barber .flyer-bullets-card {
-  padding: 36px 38px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-barber .flyer-bullet-row {
-  padding: 24px 0;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-barber .flyer-bullet-label {
-  font-size: 32px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-barber .flyer-bullet-price {
-  font-size: 48px;
-}
-
-/* =========================================================
-   PLANTILLA 5: COMIDA RÁPIDA (Promo Impacto Alto Apetito)
-   ========================================================= */
-.layout-food .flyer-scrim-gradient {
-  background: linear-gradient(
-    180deg,
-    rgba(var(--flyer-scrim-rgb), 0.48) 0%,
-    rgba(var(--flyer-scrim-rgb), 0.05) 36%,
-    rgba(var(--flyer-scrim-rgb), 0.88) 64%,
-    rgba(var(--flyer-scrim-rgb), 0.97) 100%
-  );
-}
-
-.flyer-layout-food {
-  padding: 48px 54px;
-  gap: 20px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-food {
-  padding: 126px 56px 140px;
-}
-
-.flyer-layout-food .is-food-top {
   align-items: flex-start;
+  gap: 16px;
 }
 
-.flyer-layout-food .flyer-offer-badge {
-  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
-  font-size: 54px;
-  font-weight: 800;
-  padding: 18px 34px;
-  border-radius: 22px;
-  transform: rotate(-2.5deg);
-  letter-spacing: 0.02em;
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
-}
-
-.flyer-food-spacer {
-  flex: 1;
-  min-height: 220px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-food-spacer {
-  min-height: 520px;
-}
-
-.flyer-food-bottom {
+.fx-side-main {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: calc(18 * var(--u));
 }
 
-.flyer-layout-food .flyer-title {
+.layout-side .fx-title {
   font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
-  font-size: 86px;
-  font-weight: 800;
+  font-size: calc(76 * var(--u));
   line-height: 0.92;
-  letter-spacing: 0.01em;
-  color: var(--flyer-hero-text);
-  text-transform: uppercase;
-  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
-}
-
-.flyer-layout-food .flyer-subtitle {
-  font-size: 29px;
-  color: var(--flyer-hero-muted);
-}
-
-.flyer-layout-food .flyer-bullets-card {
-  background-color: var(--flyer-surface);
-  border: 1.5px solid var(--flyer-border);
-  border-radius: 22px;
-  padding: 22px 28px;
-}
-
-.flyer-layout-food .flyer-bullets {
-  gap: 12px;
-}
-
-.flyer-layout-food .flyer-bullet-label {
-  font-size: 27px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-food-bottom {
-  gap: 32px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-food .flyer-offer-badge {
-  font-size: 66px;
-  padding: 22px 40px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-food .flyer-title {
-  font-size: 104px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-food .flyer-subtitle {
-  font-size: 34px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-food .flyer-bullet-label {
-  font-size: 32px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-food .flyer-bullets {
-  gap: 18px;
-}
-
-/* =========================================================
-   PLANTILLA 6: FLETES Y MUDANZAS (Tarjeta arriba, camioneta abajo)
-   ========================================================= */
-.layout-fletes .flyer-scrim-gradient {
-  background: linear-gradient(
-    180deg,
-    rgba(var(--flyer-scrim-rgb), 0.72) 0%,
-    rgba(var(--flyer-scrim-rgb), 0.25) 45%,
-    rgba(var(--flyer-scrim-rgb), 0.05) 68%,
-    rgba(var(--flyer-scrim-rgb), 0.68) 100%
-  );
-}
-
-.flyer-layout-fletes {
-  padding: 44px 48px;
-  gap: 20px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-layout-fletes {
-  padding: 120px 52px 136px;
-}
-
-.flyer-fletes-sheet {
-  background-color: var(--flyer-surface);
+  letter-spacing: 0;
   color: var(--flyer-text);
-  border: 2px solid var(--flyer-border);
-  border-radius: 30px;
-  padding: 28px 34px 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.34);
 }
 
-.flyer-fletes-sheet .flyer-brand-pill {
-  background-color: var(--flyer-card);
-  padding: 10px 18px;
-}
-
-.flyer-fletes-sheet .flyer-brand-text,
-.flyer-fletes-sheet .flyer-offer-badge {
-  font-size: 22px;
-}
-
-.flyer-fletes-sheet .flyer-offer-badge {
-  padding: 12px 22px;
-}
-
-.flyer-layout-fletes .flyer-title {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  font-size: 50px;
-  font-weight: 700;
-  color: var(--flyer-text);
-  text-transform: uppercase;
-}
-
-.flyer-layout-fletes .flyer-subtitle {
-  font-size: 25px;
+.layout-side .fx-sub {
+  font-size: calc(22 * var(--u));
   color: var(--flyer-muted);
 }
 
-.flyer-layout-fletes .flyer-bullets {
-  gap: 10px;
+.fx-dashlist {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
 }
 
-.flyer-layout-fletes .flyer-bullet-label {
-  font-size: 24px;
+.fx-dashlist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: calc(21 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.flyer-fletes-window {
-  flex: 1;
-  min-height: 280px;
+.fx-dashlist li::before {
+  content: '';
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--flyer-accent);
+  flex-shrink: 0;
 }
 
-.flyer-canvas[data-format='vertical'] .flyer-fletes-sheet {
-  padding: 36px 38px;
-  gap: 24px;
+.layout-side .fx-contact {
+  font-size: calc(24 * var(--u));
+  color: var(--flyer-price);
+  white-space: normal;
 }
 
-.flyer-canvas[data-format='vertical'] .flyer-layout-fletes .flyer-title {
-  font-size: 62px;
+/* Vertical: el panel pasa arriba con borde inferior inclinado */
+.flyer-canvas[data-format='vertical'] .fx-side-panel {
+  bottom: auto;
+  width: 100%;
+  height: 46%;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
 }
 
-.flyer-canvas[data-format='vertical'] .flyer-layout-fletes .flyer-subtitle {
-  font-size: 30px;
+.flyer-canvas[data-format='vertical'] .fx-side-inner {
+  padding: var(--pad-top) var(--pad) 90px;
 }
 
-.flyer-canvas[data-format='vertical'] .flyer-layout-fletes .flyer-bullet-label {
-  font-size: 29px;
-}
-
-.flyer-canvas[data-format='vertical'] .flyer-fletes-window {
-  min-height: 540px;
+.flyer-canvas[data-format='vertical'] .fx-side-head {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
 }
 
 /* =========================================================
-   MARCA DE AGUA OPCIONAL ("MUESTRA")
+   4. STAMP — Marco fino + sello redondo + franja inferior
+   ========================================================= */
+.layout-stamp .flyer-scrim-gradient {
+  background: linear-gradient(180deg, rgba(var(--flyer-scrim-rgb), 0.3) 0%, rgba(var(--flyer-scrim-rgb), 0) 20%);
+}
+
+.fx-frame {
+  position: absolute;
+  inset: 24px;
+  border: 4px solid var(--flyer-accent);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.flyer-canvas[data-format='vertical'] .fx-frame {
+  inset: 110px 28px 130px;
+}
+
+.layout-stamp .fx-area {
+  padding: calc(var(--pad-top) + 4px) calc(var(--pad) + 4px) calc(var(--pad-bottom) - 24px);
+}
+
+.layout-stamp .fx-brand {
+  color: #ffffff;
+  padding: calc(10 * var(--u)) calc(16 * var(--u));
+  border-radius: 6px;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.fx-seal {
+  position: absolute;
+  top: calc(var(--pad-top) - 10px);
+  right: calc(var(--pad) - 6px);
+  width: calc(200 * var(--u));
+  height: calc(200 * var(--u));
+  border-radius: 50%;
+  background-color: var(--flyer-accent);
+  color: var(--flyer-accent-text);
+  transform: rotate(-10deg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.fx-seal-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2.5px dashed currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(18 * var(--u));
+  text-align: center;
+}
+
+.fx-seal-ring span {
+  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+  font-size: calc(32 * var(--u));
+  font-weight: 800;
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.fx-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 calc(-1 * (var(--pad) - 28px));
+  padding: calc(22 * var(--u)) calc(28 * var(--u));
+  background-color: var(--flyer-surface-solid);
+  color: var(--flyer-text);
+  border-radius: 4px;
+}
+
+.fx-ribbon-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  min-width: 0;
+}
+
+.layout-stamp .fx-title {
+  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+  font-size: calc(52 * var(--u));
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: var(--flyer-text);
+}
+
+.layout-stamp .fx-inline {
+  color: var(--flyer-muted);
+  font-size: calc(20 * var(--u));
+}
+
+.layout-stamp .fx-contact {
+  flex-direction: column;
+  gap: 6px;
+  padding: calc(14 * var(--u)) calc(18 * var(--u));
+  border-radius: 6px;
+  background-color: var(--flyer-cta);
+  color: var(--flyer-cta-text);
+  font-size: calc(22 * var(--u));
+  text-align: center;
+  white-space: normal;
+  max-width: 290px;
+  flex-shrink: 0;
+}
+
+.flyer-canvas[data-format='vertical'] .fx-ribbon {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.flyer-canvas.layout-stamp[data-format='vertical'] .fx-contact {
+  flex-direction: row;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+}
+
+/* =========================================================
+   5. TICKET — Tarjeta flotante arriba + pie liviano
+   ========================================================= */
+.layout-ticket .flyer-scrim-gradient {
+  background: linear-gradient(180deg, rgba(var(--flyer-scrim-rgb), 0) 62%, rgba(var(--flyer-scrim-rgb), 0.72) 100%);
+}
+
+.fx-ticket {
+  position: relative;
+  align-self: flex-start;
+  max-width: 620px;
+  padding: calc(30 * var(--u)) calc(32 * var(--u)) calc(28 * var(--u));
+  border-radius: 20px;
+  background-color: var(--flyer-surface);
+  color: var(--flyer-text);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+  margin-top: 18px;
+}
+
+.fx-ticket .fx-brand {
+  color: var(--flyer-accent);
+  font-size: calc(19 * var(--u));
+}
+
+.fx-ticket-tab {
+  position: absolute;
+  top: -18px;
+  right: 24px;
+  font-size: calc(18 * var(--u));
+  padding: calc(9 * var(--u)) calc(16 * var(--u));
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.layout-ticket .fx-title {
+  font-size: calc(48 * var(--u));
+  line-height: 1.02;
+  color: var(--flyer-text);
+}
+
+.layout-ticket .fx-sub {
+  font-size: calc(22 * var(--u));
+  color: var(--flyer-muted);
+}
+
+.fx-ticket-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.fx-ticket-foot .fx-chips {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.layout-ticket .fx-chip {
+  background-color: rgba(0, 0, 0, 0.54);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.layout-ticket .fx-contact {
+  padding: calc(14 * var(--u)) calc(22 * var(--u));
+  border-radius: 999px;
+  background-color: var(--flyer-cta);
+  color: var(--flyer-cta-text);
+  font-size: calc(24 * var(--u));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.flyer-canvas[data-format='vertical'] .fx-ticket-foot {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* =========================================================
+   6. PROMO — Sticker girado + titular gigante abajo
+   ========================================================= */
+.layout-promo .flyer-scrim-gradient {
+  background:
+    radial-gradient(ellipse at 60% 40%, rgba(var(--flyer-scrim-rgb), 0) 30%, rgba(var(--flyer-scrim-rgb), 0.35) 100%),
+    linear-gradient(180deg, rgba(var(--flyer-scrim-rgb), 0) 45%, rgba(var(--flyer-scrim-rgb), 0.9) 80%, rgba(var(--flyer-scrim-rgb), 0.97) 100%);
+}
+
+.layout-promo .fx-brand {
+  color: #ffffff;
+  font-size: calc(22 * var(--u));
+  padding: calc(10 * var(--u)) calc(16 * var(--u));
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.44);
+}
+
+.fx-burst {
+  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+  font-size: calc(54 * var(--u));
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding: calc(14 * var(--u)) calc(26 * var(--u));
+  border-radius: 14px;
+  transform: rotate(-6deg) translateY(10px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+  border: 4px solid #ffffff;
+}
+
+.layout-promo .fx-title {
+  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+  font-size: calc(88 * var(--u));
+  line-height: 0.9;
+  letter-spacing: 0;
+  color: #ffffff;
+  max-width: 940px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.layout-promo .fx-sub {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: calc(24 * var(--u));
+  max-width: 800px;
+}
+
+.fx-promo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: calc(6 * var(--u));
+}
+
+.layout-promo .fx-contact {
+  padding: calc(14 * var(--u)) calc(24 * var(--u));
+  border-radius: 12px;
+  background-color: var(--flyer-cta);
+  color: var(--flyer-cta-text);
+  font-size: calc(25 * var(--u));
+}
+
+.layout-promo .fx-inline {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: calc(20 * var(--u));
+}
+
+/* =========================================================
+   7. TOPBAND — Banda de color arriba + franja fina abajo
+   ========================================================= */
+.layout-topband .flyer-scrim-gradient {
+  background: none;
+}
+
+.fx-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--pad-top) var(--pad) calc(30 * var(--u));
+  background-color: var(--flyer-accent);
+  color: var(--flyer-accent-text);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(10 * var(--u));
+}
+
+.fx-band .fx-brand {
+  font-size: calc(19 * var(--u));
+  opacity: 0.85;
+}
+
+.fx-band .fx-brand-mark {
+  background-color: currentColor;
+}
+
+.layout-topband .fx-title {
+  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+  font-size: calc(70 * var(--u));
+  line-height: 0.92;
+  letter-spacing: 0;
+  color: var(--flyer-accent-text);
+  max-width: 980px;
+}
+
+.layout-topband .fx-sub {
+  font-size: calc(22 * var(--u));
+  font-weight: 600;
+  color: var(--flyer-accent-text);
+  opacity: 0.85;
+  max-width: 760px;
+}
+
+.fx-band-badge {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(-22 * var(--u));
+  background-color: var(--flyer-surface-solid);
+  color: var(--flyer-text);
+  border: 2px solid var(--flyer-accent);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+.fx-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: calc(22 * var(--u)) var(--pad) calc(22 * var(--u) + var(--pad-bottom) - 52px);
+  background-color: var(--flyer-surface-solid);
+  color: var(--flyer-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+
+.layout-topband .fx-inline {
+  color: var(--flyer-text);
+  font-size: calc(20 * var(--u));
+}
+
+.layout-topband .fx-contact {
+  color: var(--flyer-price);
+  font-size: calc(25 * var(--u));
+}
+
+/* =========================================================
+   MARCA DE AGUA "MUESTRA"
    ========================================================= */
 .flyer-watermark {
   position: absolute;
